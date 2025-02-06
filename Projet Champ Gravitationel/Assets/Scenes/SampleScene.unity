@@ -418,7 +418,7 @@ GameObject:
   - component: {fileID: 2109544123}
   - component: {fileID: 2109544121}
   - component: {fileID: 2109544120}
-  - component: {fileID: 2109544119}
+  - component: {fileID: 2109544124}
   m_Layer: 0
   m_Name: CameraHolder
   m_TagString: Untagged
@@ -426,24 +426,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!1818360608 &2109544119
-PositionConstraint:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2109544118}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Weight: 1
-  m_TranslationAtRest: {x: 17.6, y: 68.2, z: -91.8}
-  m_TranslationOffset: {x: 0, y: 0, z: 0}
-  m_AffectTranslationX: 1
-  m_AffectTranslationY: 1
-  m_AffectTranslationZ: 1
-  m_Active: 0
-  m_IsLocked: 0
-  m_Sources: []
 --- !u!54 &2109544120
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -493,8 +475,9 @@ MonoBehaviour:
   stepSpeedMultiplier: 1.2
   sensitivity: 0.1
   minimumY: -60
-  maximumY: 60
-  defaultCamDistance: 5
+  maximumY: 0
+  positionConstraint: {fileID: 2109544124}
+  defaultCamDistance: 20
 --- !u!4 &2109544122
 Transform:
   m_ObjectHideFlags: 0
@@ -617,11 +600,45 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 8e7750ce-e2b8-4c4f-bfad-4ca4174b0938
     m_ActionName: Camera/Click[/Mouse/leftButton]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2109544121}
+        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_MethodName: OnEscape
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 24088fbb-1d8b-4f57-b393-7c9cbaa69dbb
+    m_ActionName: Camera/Esc[/Keyboard/escape]
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Camera
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 1710762955}
+--- !u!1818360608 &2109544124
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109544118}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 17.6, y: 68.2, z: -91.8}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources: []
 --- !u!1 &2126175949
 GameObject:
   m_ObjectHideFlags: 0

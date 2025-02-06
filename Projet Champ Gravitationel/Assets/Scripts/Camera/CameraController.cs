@@ -11,7 +11,14 @@ using UnityEngine.Windows;
 
 public class CameraController : MonoBehaviour
 {
+    enum PlayerState
+    {
+        FreeMove,
+        PlanetTargetting
+    }
+    //general
     private Vector3 targetPoint = Vector3.zero;
+    private PlayerState state = PlayerState.FreeMove;
 
     //zooming
     public float yCeiling = 10;
@@ -22,9 +29,10 @@ public class CameraController : MonoBehaviour
     private int currentStep; //current zoom level
 
     public float zoomTime = 1f; 
-    private bool zooming = false;
     private float targetTotalDistance = 0;
     public float maxAngle = 45f;
+
+    bool zooming = false;
 
     //movement
     private Vector2 moveAmount = Vector2.zero;
@@ -46,10 +54,12 @@ public class CameraController : MonoBehaviour
     float xRotation = 0F;
     float yRotation = 0f;
 
+    float freeRoamDrag = 20f;
+    float planetLookingDrag = 5f;
+
     //Planet looking
-    PositionConstraint positionConstraint;
+    public PositionConstraint positionConstraint;
     Transform targetObject;
-    bool targettingObject = false;
     public float defaultCamDistance = 5f;
     float camDistance = 0f;
 
@@ -59,18 +69,18 @@ public class CameraController : MonoBehaviour
         if(!cam)
             Destroy(this);
         rb = GetComponent<Rigidbody>();
+        rb.angularDrag = freeRoamDrag;
         currentStep = steps / 2;
         diff = yCeiling - yFloor;
-        transform.position = new Vector3(transform.position.x, diff*((float)currentStep/ steps), transform.position.y);
+        transform.position = new Vector3(transform.position.x, diff*((float)currentStep/ steps) + yFloor, transform.position.y);
         realSpeed = speed;
-        positionConstraint = GetComponent<PositionConstraint>();
     }
 
     // Update is called once per frame
     void Update()
     {
-
-        if (targettingObject)
+        transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, 0f);
+        if (state == PlayerState.PlanetTargetting)
             PlanetTargetting();
         else
             FreeMoving();
@@ -78,17 +88,21 @@ public class CameraController : MonoBehaviour
 
     void PlanetTargetting()
     {
-        if(targettingObject && zooming)
+        if(state == PlayerState.PlanetTargetting)
         {
-            transform.position = Vector3.MoveTowards(transform.position, targetObject.transform.position, targetTotalDistance * (1f / zoomTime / 3f) * Time.deltaTime);
-            cam.transform.localPosition = Vector3.MoveTowards(cam.transform.localPosition, new Vector3(0,0, defaultCamDistance), defaultCamDistance * (1f / zoomTime / 3f) * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(transform.position, targetObject.transform.position, targetTotalDistance * (1f / zoomTime / 1.8f) * Time.deltaTime);
+            cam.transform.localPosition = Vector3.MoveTowards(cam.transform.localPosition, new Vector3(0,0, -defaultCamDistance), defaultCamDistance * (1f / zoomTime / 1.8f) * Time.deltaTime);
             if (transform.position == targetObject.transform.position)
             {
-                cam.transform.localPosition = new Vector3(0, 0, defaultCamDistance);
+                transform.position = targetObject.transform.position;
+                cam.transform.localPosition = new Vector3(0, 0, -defaultCamDistance);
                 zooming = false;
                 //to make it follow the planets or objects movements
-                positionConstraint.AddSource(new ConstraintSource { sourceTransform = targetObject, weight = 1 });
-                positionConstraint.translationAtRest = transform.position;
+                if (positionConstraint.sourceCount == 0)
+                    positionConstraint.AddSource(new ConstraintSource { sourceTransform = targetObject, weight = 1 });
+                else
+                    positionConstraint.SetSource(0, new ConstraintSource { sourceTransform = targetObject, weight = 1 });
+                positionConstraint.translationAtRest = Vector3.zero;
                 positionConstraint.constraintActive = true;
             }
         }
@@ -121,21 +135,29 @@ public class CameraController : MonoBehaviour
     public void OnZoom(InputAction.CallbackContext context)
     {
         float zoomAmount = -NormalizeZoom(context.ReadValue<float>());
-        if (zooming || looking || zoomAmount == 0f || (zoomAmount > 0 && currentStep == steps) || (zoomAmount < 0 && currentStep == 1))
+        if (state != PlayerState.FreeMove || zooming || zoomAmount == 0f || (zoomAmount > 0 && currentStep == steps) || (zoomAmount < 0 && currentStep == 0))
             return;
-        Vector2 mouseMovement = Mouse.current.position.ReadValue();
-        zooming = true;
         if (zoomAmount > 0 && currentStep != steps)
-            currentStep += 1;
-        if (zoomAmount < 0 && currentStep != 1)
-            currentStep -= 1;
-        Vector3 moveDirection = GetNormalizedZoomDirection() * zoomAmount;
-        float yDiff = (diff * ((float)currentStep / steps))-transform.position.y; //different in y position between the target and the cameras current position
-        targetPoint = (transform.position + (moveDirection * (yDiff/moveDirection.y)) );
+        {
+            MoveToZoomLevel(currentStep+1);
+        }
+        if (zoomAmount < 0 && currentStep != 0)
+        {
+            MoveToZoomLevel(currentStep-1);
+        }
+    }
+
+    void MoveToZoomLevel(int level)
+    {
+        zooming = true;
+        Vector3 moveDirection = GetNormalizedZoomDirection();
+        if (level > currentStep)
+            moveDirection = -moveDirection;
+        float yDiff = (diff * ((float)level / steps)) - transform.position.y; //different in y position between the target and the cameras current position
+        targetPoint = (transform.position + (moveDirection * (yDiff / moveDirection.y)))+ new Vector3(0, yFloor, 0);
         targetTotalDistance = (targetPoint - transform.position).magnitude;
-        realSpeed = speed * Mathf.Pow(stepSpeedMultiplier, Mathf.Abs(currentStep-1));
-        Debug.Log(zoomAmount);
-       
+        realSpeed = speed * Mathf.Pow(stepSpeedMultiplier, Mathf.Abs(level));
+        currentStep = level;
     }
 
     Vector3 GetNormalizedZoomDirection()
@@ -173,7 +195,10 @@ public class CameraController : MonoBehaviour
             {
                 Debug.Log("Selected " + hit.collider.name);
                 targetObject = hit.collider.transform;
-                targettingObject = true;
+                state = PlayerState.PlanetTargetting;
+                rb.angularDrag = planetLookingDrag;
+                targetPoint = targetObject.position;
+                targetTotalDistance = (targetObject.position - transform.position).magnitude;
                 zooming = true;
             }
         }
@@ -212,7 +237,10 @@ public class CameraController : MonoBehaviour
 
         yRotation += mouseX;
 
-        transform.localRotation = Quaternion.Euler(xRotation, yRotation, transform.localRotation.z);
+        Vector3 angularVelocity = new Vector3(-mouseY, mouseX, 0f);
+
+        rb.angularVelocity += transform.TransformDirection(angularVelocity);
+        //transform.localRotation = Quaternion.Euler(xRotation, yRotation, transform.localRotation.z);
     }
 
 
@@ -225,7 +253,49 @@ public class CameraController : MonoBehaviour
         return zoom;
     }
 
+    public void OnEscape(InputAction.CallbackContext context)
+    {
+        if(context.canceled)
+        {
+            if(state == PlayerState.PlanetTargetting)
+            {
+                state = PlayerState.FreeMove;
+                rb.angularDrag = freeRoamDrag;
+                cam.transform.localPosition = Vector3.zero;
+                currentStep = GetNearestZoomLevel() + 1;
+                Vector3 moveDirection = cam.transform.forward;
+                float yDiff = (diff * ((float)currentStep / steps)) - transform.position.y; 
+                transform.position = (transform.position + (moveDirection * (yDiff / moveDirection.y))) + new Vector3(0, yFloor, 0);
+                StartCoroutine(ResetCameraZoom(targetTotalDistance * (1f / zoomTime)));
+                positionConstraint.constraintActive = false;
+                positionConstraint.RemoveSource(0);
+            }
+        }
+    }
 
+    int GetNearestZoomLevel()
+    {
+        int nearest = -1;
+        float nearestDist = 999999999f;
+        for(int a = 0; a<steps; a++)
+        {
+            if((diff * ((float)a / steps)) - transform.position.y < nearestDist)
+            {
+                nearestDist = (diff * ((float)a / steps)) + yFloor - transform.position.y;
+                nearest = a;
+            }    
+        }
+        return nearest;
+    }
+
+    IEnumerator ResetCameraZoom(float speed)
+    {
+        while(cam.transform.localPosition != Vector3.zero)
+        {
+            cam.transform.localPosition = Vector3.MoveTowards(cam.transform.localPosition, Vector3.zero, speed * Time.deltaTime);
+            yield return new WaitForFixedUpdate();
+        }
+    }
 
     private void OnDrawGizmosSelected()
     {
@@ -237,7 +307,7 @@ public class CameraController : MonoBehaviour
         {
             float difference = yCeiling - yFloor;
             Gizmos.color = Color.yellow;
-            Gizmos.DrawSphere(new Vector3(transform.position.x, difference * ((float)i / (float)steps), transform.position.z), 1f);
+            Gizmos.DrawSphere(new Vector3(transform.position.x, difference * ((float)i / (float)steps)+yFloor, transform.position.z), 1f);
         }
 
             Gizmos.color = Color.blue;
