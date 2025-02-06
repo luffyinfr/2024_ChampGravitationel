@@ -122,18 +122,6 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!114 &330585548 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
-    type: 3}
-  m_PrefabInstance: {fileID: 8215096142646137325}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1710762945}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4c1c52cd38a06c54c858a7bfaf6645eb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,7 +303,7 @@ GameObject:
   - component: {fileID: 1193168237}
   m_Layer: 0
   m_Name: Sphere
-  m_TagString: Untagged
+  m_TagString: Selectable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -406,19 +394,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1710762945 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8101459197489706644, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+--- !u!20 &1710762955 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 4949966925012114405, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
     type: 3}
   m_PrefabInstance: {fileID: 8215096142646137325}
   m_PrefabAsset: {fileID: 0}
---- !u!54 &1710762951
+--- !u!4 &1710762956 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+    type: 3}
+  m_PrefabInstance: {fileID: 8215096142646137325}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2109544118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2109544122}
+  - component: {fileID: 2109544123}
+  - component: {fileID: 2109544121}
+  - component: {fileID: 2109544120}
+  - component: {fileID: 2109544119}
+  m_Layer: 0
+  m_Name: CameraHolder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1818360608 &2109544119
+PositionConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109544118}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 17.6, y: 68.2, z: -91.8}
+  m_TranslationOffset: {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_Active: 0
+  m_IsLocked: 0
+  m_Sources: []
+--- !u!54 &2109544120
 Rigidbody:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1710762945}
+  m_GameObject: {fileID: 2109544118}
   serializedVersion: 4
   m_Mass: 1
   m_Drag: 5
@@ -439,6 +471,157 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 4
   m_CollisionDetection: 0
+--- !u!114 &2109544121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109544118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c1c52cd38a06c54c858a7bfaf6645eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yCeiling: 100
+  yFloor: 0
+  steps: 3
+  zoomTime: 0.4
+  maxAngle: 60
+  cam: {fileID: 1710762955}
+  speed: 30
+  stepSpeedMultiplier: 1.2
+  sensitivity: 0.1
+  minimumY: -60
+  maximumY: 60
+  defaultCamDistance: 5
+--- !u!4 &2109544122
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109544118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 17.6, y: 68.2, z: -91.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1710762956}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2109544123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109544118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 8c96c55c555a0104783c21e839d66373,
+    type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2109544121}
+        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 2bc5ff9d-a572-4706-9a6e-1cfcf23e0acf
+    m_ActionName: Camera/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2109544121}
+        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_MethodName: OnZoom
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 080b6238-c8a9-4c5d-a3be-5a46aca7b2b4
+    m_ActionName: Camera/Zoom[/Mouse/scroll/down,/Mouse/scroll/up]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2109544121}
+        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_MethodName: OnLook
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 3185e285-29df-4cf6-9fc2-6800f0d19d36
+    m_ActionName: Camera/Look[/Mouse/delta]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2109544121}
+        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_MethodName: OnRightMouse
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 0e7c6cff-66e0-4f3e-abad-c9439d5f010e
+    m_ActionName: Camera/ActivateLook[/Mouse/rightButton]
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2109544121}
+        m_TargetAssemblyTypeName: CameraController, Assembly-CSharp
+        m_MethodName: OnLeftMouse
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 8e7750ce-e2b8-4c4f-bfad-4ca4174b0938
+    m_ActionName: Camera/Click[/Mouse/leftButton]
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Camera
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &2126175949
 GameObject:
   m_ObjectHideFlags: 0
@@ -551,32 +734,32 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 2109544122}
     m_Modifications:
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 17.6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 68.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -91.8
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.9534153
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.30166098
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
@@ -591,7 +774,7 @@ PrefabInstance:
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 35.115
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 134643832864077237, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
@@ -611,7 +794,7 @@ PrefabInstance:
     - target: {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: steps
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
@@ -626,7 +809,12 @@ PrefabInstance:
     - target: {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: zoomTime
-      value: 0.3
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: sensitivity
+      value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
@@ -646,7 +834,7 @@ PrefabInstance:
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
@@ -660,6 +848,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_ActionId
+      value: 8e7750ce-e2b8-4c4f-bfad-4ca4174b0938
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_ActionName
       value: Camera/Look[/Mouse/delta]
       objectReference: {fileID: 0}
@@ -667,6 +860,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_ActionName
       value: Camera/ActivateLook[/Mouse/rightButton]
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_ActionName
+      value: Camera/Click[/Mouse/leftButton]
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
@@ -686,6 +884,11 @@ PrefabInstance:
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
@@ -710,24 +913,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 330585548}
+      objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[1].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 330585548}
+      objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[2].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 330585548}
+      objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 330585548}
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -746,6 +959,11 @@ PrefabInstance:
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
@@ -770,6 +988,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnLeftMouse
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
       propertyPath: m_ActionEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: CameraController, Assembly-CSharp
       objectReference: {fileID: 0}
@@ -786,6 +1009,11 @@ PrefabInstance:
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CameraController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: CameraController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
@@ -808,25 +1036,28 @@ PrefabInstance:
       propertyPath: m_ActionEvents.Array.data[3].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
+        type: 3}
+      propertyPath: m_ActionEvents.Array.data[4].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 8101459197489706644, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
         type: 3}
       propertyPath: m_Name
       value: Player Camera
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1951392818675320318, guid: 15bd74f48f0d3dc44b702ab1f0756de6, type: 3}
+    - {fileID: 3437749737930752089, guid: 15bd74f48f0d3dc44b702ab1f0756de6, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8101459197489706644, guid: 15bd74f48f0d3dc44b702ab1f0756de6,
-        type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1710762951}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 15bd74f48f0d3dc44b702ab1f0756de6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 8215096142646137325}
+  - {fileID: 2109544122}
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 2126175953}
