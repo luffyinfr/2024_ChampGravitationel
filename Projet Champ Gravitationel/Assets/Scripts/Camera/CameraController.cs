@@ -88,7 +88,7 @@ public class CameraController : MonoBehaviour
 
     void PlanetTargetting()
     {
-        if(state == PlayerState.PlanetTargetting)
+        if(state == PlayerState.PlanetTargetting && zooming)
         {
             transform.position = Vector3.MoveTowards(transform.position, targetObject.transform.position, targetTotalDistance * (1f / zoomTime / 1.8f) * Time.deltaTime);
             cam.transform.localPosition = Vector3.MoveTowards(cam.transform.localPosition, new Vector3(0,0, -defaultCamDistance), defaultCamDistance * (1f / zoomTime / 1.8f) * Time.deltaTime);
@@ -135,6 +135,13 @@ public class CameraController : MonoBehaviour
     public void OnZoom(InputAction.CallbackContext context)
     {
         float zoomAmount = -NormalizeZoom(context.ReadValue<float>());
+        if (state == PlayerState.PlanetTargetting)
+        {
+            float newPos = -(cam.transform.localPosition.z + (-zoomAmount * 75f * Time.deltaTime)) ;
+            newPos = Mathf.Clamp(newPos, 1, defaultCamDistance * 2);
+            cam.transform.localPosition = new Vector3(0, 0, -newPos);
+            return;
+        }
         if (state != PlayerState.FreeMove || zooming || zoomAmount == 0f || (zoomAmount > 0 && currentStep == steps) || (zoomAmount < 0 && currentStep == 0))
             return;
         if (zoomAmount > 0 && currentStep != steps)
