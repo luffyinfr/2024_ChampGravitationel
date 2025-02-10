@@ -91,11 +91,11 @@ public class CameraController : MonoBehaviour
         if(state == PlayerState.PlanetTargetting && zooming)
         {
             transform.position = Vector3.MoveTowards(transform.position, targetObject.transform.position, targetTotalDistance * (1f / zoomTime / 1.8f) * Time.deltaTime);
-            cam.transform.localPosition = Vector3.MoveTowards(cam.transform.localPosition, new Vector3(0,0, -defaultCamDistance), defaultCamDistance * (1f / zoomTime / 1.8f) * Time.deltaTime);
+            cam.transform.localPosition = Vector3.MoveTowards(cam.transform.localPosition, new Vector3(0,0, -targetObject.transform.localScale.x*1.2f), targetObject.transform.localScale.x * 1.2f * (1f / zoomTime / 1.8f) * Time.deltaTime);
             if (transform.position == targetObject.transform.position)
             {
                 transform.position = targetObject.transform.position;
-                cam.transform.localPosition = new Vector3(0, 0, -defaultCamDistance);
+                cam.transform.localPosition = new Vector3(0, 0, -targetObject.transform.localScale.x * 1.2f);
                 zooming = false;
                 //to make it follow the planets or objects movements
                 if (positionConstraint.sourceCount == 0)
@@ -137,8 +137,8 @@ public class CameraController : MonoBehaviour
         float zoomAmount = -NormalizeZoom(context.ReadValue<float>());
         if (state == PlayerState.PlanetTargetting)
         {
-            float newPos = -(cam.transform.localPosition.z + (-zoomAmount * 75f * Time.deltaTime)) ;
-            newPos = Mathf.Clamp(newPos, 1, defaultCamDistance * 2);
+            float newPos = -(cam.transform.localPosition.z + (-zoomAmount * targetObject.transform.localScale.x * 3f * Time.deltaTime)) ;
+            newPos = Mathf.Clamp(newPos, targetObject.transform.localScale.x * 1.05f, targetObject.transform.localScale.x * 4f);
             cam.transform.localPosition = new Vector3(0, 0, -newPos);
             return;
         }
@@ -196,7 +196,11 @@ public class CameraController : MonoBehaviour
         if(context.canceled)
         {
             Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
-            Physics.Raycast(ray, out RaycastHit hit);
+            if (!Physics.Raycast(ray, out RaycastHit hit))
+            {
+                Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
+                return; 
+            }
             Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
             if (hit.collider.tag == "Selectable")   
             {

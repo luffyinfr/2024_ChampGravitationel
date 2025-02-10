@@ -1,16 +1,35 @@
 ﻿using System;
 using UnityEngine;
 
-public class Readme : ScriptableObject
+public class Readme : ScriptableObject 
 {
-    public Texture2D icon;
+	public Texture2D icon;
     public string title;
+
     public Section[] sections;
-    public bool loadedLayout;
+    public ReadmeLink[] links;
+
+    public bool isSourceReadme = false;
+
+
+    [Serializable]
+    public class ReadmeLink
+    {
+        public string name;
+        public Readme linkedReadme;
+        public int buttonHeight;
+    }
+
 
     [Serializable]
     public class Section
     {
-        public string heading, text, linkText, url;
+
+        [HideInInspector]
+        public string name;
+        public string heading;
+        [TextArea(5,255)]
+        public string text;
+        public string linkText, url;
     }
 }
