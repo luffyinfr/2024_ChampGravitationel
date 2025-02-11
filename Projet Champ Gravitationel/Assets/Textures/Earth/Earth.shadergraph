@@ -375,8 +375,8 @@
     },
     "m_FragmentContext": {
         "m_Position": {
-            "x": 447.0000305175781,
-            "y": 173.99998474121095
+            "x": 447.0,
+            "y": 175.0
         },
         "m_Blocks": [
             {
@@ -432,8 +432,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1874.0,
-            "y": 666.0,
+            "x": -1710.0001220703125,
+            "y": 547.0,
             "width": 160.0,
             "height": 77.0
         }
@@ -619,10 +619,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 0.0,
-            "y": 0.0,
-            "width": 0.0,
-            "height": 0.0
+            "x": 463.0,
+            "y": 413.0,
+            "width": 200.0,
+            "height": 41.0
         }
     },
     "m_Slots": [
@@ -1090,7 +1090,7 @@
     "m_StageCapability": 3,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"97de5bf0b86926c4e85ed85b3c00c1fa\",\"type\":3}}",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"089ad232618b75042a7929b2bb59a862\",\"type\":3}}",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -1409,10 +1409,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 59.999977111816409,
-            "y": 653.0,
+            "x": 42.00000762939453,
+            "y": 651.0,
             "width": 208.0,
-            "height": 301.99993896484377
+            "height": 302.0
         }
     },
     "m_Slots": [
@@ -1537,13 +1537,13 @@
     },
     "m_Name": "Sample Texture 2D",
     "m_DrawState": {
-        "m_Expanded": false,
+        "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1250.9998779296875,
-            "y": 298.9999694824219,
+            "x": -1264.0,
+            "y": 202.0000457763672,
             "width": 208.0,
-            "height": 338.0000305175781
+            "height": 435.0
         }
     },
     "m_Slots": [
@@ -2225,7 +2225,7 @@
     "m_StageCapability": 3,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"7ac8b8bb570e5c74ebb3e5a91ee34c41\",\"type\":3}}",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"001c89aa1a56d924e8c503553273f10b\",\"type\":3}}",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -2503,10 +2503,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -584.0000610351563,
-            "y": -96.00004577636719,
-            "width": 207.99996948242188,
-            "height": 326.00006103515627
+            "x": -531.0,
+            "y": -96.00000762939453,
+            "width": 208.0,
+            "height": 326.0
         }
     },
     "m_Slots": [
@@ -2613,10 +2613,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1179.0,
-            "y": -135.9999542236328,
+            "x": -1260.0,
+            "y": -230.99998474121095,
             "width": 208.0,
-            "height": 434.99993896484377
+            "height": 435.0000305175781
         }
     },
     "m_Slots": [
@@ -2867,10 +2867,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1009.0,
-            "y": 728.0000610351563,
-            "width": 208.00006103515626,
-            "height": 325.99993896484377
+            "x": -1025.0,
+            "y": 729.0,
+            "width": 208.0,
+            "height": 326.0
         }
     },
     "m_Slots": [
@@ -2969,7 +2969,7 @@
     "m_StageCapability": 3,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"ab0f86c8860062f4fb8ffbcfdcebacd3\",\"type\":3}}",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"5a2b0339c6da7ef47b5a1510e6ddc557\",\"type\":3}}",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -3126,10 +3126,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1584.6141357421875,
-            "y": 739.0482788085938,
-            "width": 0.0,
-            "height": 0.0
+            "x": -1605.0001220703125,
+            "y": 754.0000610351563,
+            "width": 114.0,
+            "height": 33.99993896484375
         }
     },
     "m_Slots": [
@@ -3268,7 +3268,7 @@
     "m_StageCapability": 3,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"7ac8b8bb570e5c74ebb3e5a91ee34c41\",\"type\":3}}",
+        "m_SerializedTexture": "{\"texture\":{\"fileID\":2800000,\"guid\":\"001c89aa1a56d924e8c503553273f10b\",\"type\":3}}",
         "m_Guid": ""
     },
     "m_DefaultType": 0
