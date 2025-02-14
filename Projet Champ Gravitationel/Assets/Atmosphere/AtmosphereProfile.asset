@@ -18,16 +18,16 @@ MonoBehaviour:
   inScatteringPoints: 24
   sunIntensity: 20
   rayleighScatter:
-    red: 0.18160377
-    green: 0.18160377
-    blue: 0.18160377
+    red: 0.1792453
+    green: 0.1792453
+    blue: 0.1792453
     power: 2
   rayleighDensityFalloff: 15
   mieScatter:
     red: 0.25
-    green: 0.20709829
-    blue: 0.12853774
-    power: 0.1
+    green: 0.16030933
+    blue: 0
+    power: 0.3
   mieDensityFalloff: 15
   mieG: 0.97
   heightAbsorbtion: 0
