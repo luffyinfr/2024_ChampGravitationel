@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1544487224787523721}
   - component: {fileID: 4029080039302497904}
   - component: {fileID: 1101988050353180603}
+  - component: {fileID: 6440773778078288063}
   m_Layer: 0
   m_Name: Moon
   m_TagString: Selectable
@@ -29,7 +30,7 @@ Transform:
   m_GameObject: {fileID: 389477261253224979}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -195.4, y: 23.1, z: 155.6}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 20, y: 20, z: 20}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -119,3 +120,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lightPos: {fileID: 0}
+--- !u!114 &6440773778078288063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 389477261253224979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73931e754d13d5419d798123fcedddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  posX: 152504533000
+  posY: 0
+  posZ: 0
+  velX: 0
+  velY: 0
+  velZ: 30286
+  accelX: 0
+  accelY: 0
+  accelZ: 0
+  oldAccelX: 0
+  oldAccelY: 0
+  oldAccelZ: 0
+  mass: 7.3477e+22
+  _name: Lune

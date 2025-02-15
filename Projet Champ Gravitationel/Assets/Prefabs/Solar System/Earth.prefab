@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1224006713203974676}
   - component: {fileID: 3924317625044652486}
   - component: {fileID: 9134315379315732863}
+  - component: {fileID: 2304697397624225833}
   m_Layer: 0
   m_Name: Earth
   m_TagString: Selectable
@@ -30,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 3727923143896028290}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -30.62, y: 6.1, z: 22.13}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 100, y: 100, z: 100}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -64,7 +65,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: c46d5f5f6f328304cb7a3d00700ce427, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -138,3 +139,29 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   lightPos: {fileID: 0}
+--- !u!114 &2304697397624225833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3727923143896028290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73931e754d13d5419d798123fcedddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  posX: 152098233000
+  posY: 0
+  posZ: 0
+  velX: 0
+  velY: 0
+  velZ: 29291
+  accelX: 0
+  accelY: 0
+  accelZ: 0
+  oldAccelX: 0
+  oldAccelY: 0
+  oldAccelZ: 0
+  mass: 5.9724e+24
+  _name: Terre

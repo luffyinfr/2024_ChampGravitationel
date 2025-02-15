@@ -56,14 +56,14 @@ public class DistanceScaler : MonoBehaviour
         float distance = (camTransform.position-transform.position).magnitude;
         if(distance < minDistance)
         {
-            transform.localScale = new Vector3(defaultScale, defaultScale, defaultScale);
+            transform.localScale = new UnityEngine.Vector3(defaultScale, defaultScale, defaultScale);
             if (effect)
                 effect.planetRadius = defaultScale;
         }   
         else
         {
             float scale = Mathf.Lerp(defaultScale, maxScale, (distance-minDistance) / distanceDiff);
-            transform.localScale = new Vector3(scale, scale, scale);
+            transform.localScale = new UnityEngine.Vector3(scale, scale, scale);
             if (effect)
                 effect.planetRadius = scale;
         }
@@ -72,7 +72,7 @@ public class DistanceScaler : MonoBehaviour
     public void StopScaling()
     {
         scaling = false;
-        transform.localScale = new Vector3(defaultScale, defaultScale, defaultScale);
+        transform.localScale = new UnityEngine.Vector3(defaultScale, defaultScale, defaultScale);
         if (effect)
             effect.planetRadius = defaultScale;
     }

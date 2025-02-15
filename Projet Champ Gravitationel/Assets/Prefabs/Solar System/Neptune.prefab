@@ -62,6 +62,7 @@ GameObject:
   - component: {fileID: 386987056304152391}
   - component: {fileID: 4872460694961452441}
   - component: {fileID: 4234181490025918809}
+  - component: {fileID: 2315451262924626214}
   m_Layer: 0
   m_Name: Neptune
   m_TagString: Selectable
@@ -78,7 +79,7 @@ Transform:
   m_GameObject: {fileID: 3210443165507532614}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.35386792, z: -0, w: 0.9352954}
-  m_LocalPosition: {x: -593, y: 3.6, z: 5648}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -156,3 +157,29 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 1
   m_Center: {x: -0.000000059604645, y: 0, z: -0.00000011920929}
+--- !u!114 &2315451262924626214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3210443165507532614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d73931e754d13d5419d798123fcedddd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  posX: 4537039826000
+  posY: 0
+  posZ: 0
+  velX: 0
+  velY: 0
+  velZ: 5386.1
+  accelX: 0
+  accelY: 0
+  accelZ: 0
+  oldAccelX: 0
+  oldAccelY: 0
+  oldAccelZ: 0
+  mass: 1.02413e+26
+  _name: Neptune
