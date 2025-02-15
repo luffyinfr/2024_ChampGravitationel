@@ -289,6 +289,52 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 139927935}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &367666018
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 367666020}
+  - component: {fileID: 367666019}
+  m_Layer: 0
+  m_Name: SceneDefinition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &367666019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367666018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: faa5ddb203d7c1548ace265d0d991019, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sun: {fileID: 0}
+  camController: {fileID: 2109544121}
+--- !u!4 &367666020
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 367666018}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -851,7 +897,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -375.00424
+      value: -338.8989
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1320,8 +1366,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   step: 3600
+  sun: {fileID: 9167892710506896959, guid: c5fa17e7b2f31ad46bfb2747e1fa61a0, type: 3}
   planetObjects:
-  - {fileID: 9167892710506896959, guid: c5fa17e7b2f31ad46bfb2747e1fa61a0, type: 3}
   - {fileID: 5355318063793348734, guid: 8932ef41a124c4c438adb8339b3ed423, type: 3}
   - {fileID: 48451773394395294, guid: 3ed6bd984455de84aa0822ed856ad8b7, type: 3}
   - {fileID: 3727923143896028290, guid: 6320ffe3e13f6ee47a9d61530fa23163, type: 3}
@@ -2154,3 +2200,4 @@ SceneRoots:
   - {fileID: 2126175953}
   - {fileID: 1916011947}
   - {fileID: 1668556949}
+  - {fileID: 367666020}

@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3924317625044652486}
   - component: {fileID: 9134315379315732863}
   - component: {fileID: 2304697397624225833}
+  - component: {fileID: 6662037672425800252}
   m_Layer: 0
   m_Name: Earth
   m_TagString: Selectable
@@ -165,3 +166,16 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 5.9724e+24
   _name: Terre
+--- !u!114 &6662037672425800252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3727923143896028290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fcd7f476c1792e448c155eb669ea346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effect: {fileID: 3924317625044652486}

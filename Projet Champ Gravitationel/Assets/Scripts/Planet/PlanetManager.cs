@@ -14,6 +14,7 @@ public class PlanetManager : MonoBehaviour
     
     //private List<List<PlanetInfo>> planetInfos;
     private List<Planet> planets;
+    public GameObject sun;
     public List<GameObject> planetObjects;
     private double gravitationalConstant = 6.6743e-11;
     private float radiusExponent;
@@ -29,6 +30,12 @@ public class PlanetManager : MonoBehaviour
 
         //PlanetFirstInfo currentInfo;
         planetCount = planetObjects.Count;
+
+        //adding the sun separately
+        planets.Add(sun.GetComponent<Planet>());
+        planetObjects[0] = Instantiate(sun, new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
+        planets[0] = planetObjects[0].GetComponent<Planet>();
+        SceneDefinition.instance.SetSun(planetObjects[0].transform);
 
         for (int i = 0; i < planetCount; ++i)
         {
