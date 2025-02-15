@@ -40,8 +40,8 @@ public class PlanetManager : MonoBehaviour
         for (int i = 0; i < planetCount; ++i)
         {
             planets.Add(planetObjects[i].GetComponent<Planet>());
-            planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
-            planets[i] = planetObjects[i].GetComponent<Planet>();
+            planetObjects[i+1] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
+            planets[i + 1] = planetObjects[i+1].GetComponent<Planet>();
 
             //planetInfos.Add(new List<PlanetInfo>());
             //currentInfo = planetFirstInfos[i];

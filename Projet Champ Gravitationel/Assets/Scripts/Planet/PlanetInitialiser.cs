@@ -12,11 +12,6 @@ public class PlanetInitialiser : MonoBehaviour
         {
             effect.sun = SceneDefinition.instance.sun;
         }
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Destroy(this);
     }
 }
