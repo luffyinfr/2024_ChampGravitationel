@@ -67,6 +67,8 @@ public class CameraController : MonoBehaviour
     public UnityEvent startScaling;
     public UnityEvent stopScaling;
 
+    public GameObject planetDataCanvas = null;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -231,6 +233,10 @@ public class CameraController : MonoBehaviour
                 targetPoint = targetObject.position;
                 targetTotalDistance = (targetObject.position - transform.position).magnitude;
                 zooming = true;
+
+                PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
+                if (planetDataScript != null)
+                    planetDataScript.ShowPlanetData(hit.collider.gameObject);
             }
         }
     }
@@ -287,39 +293,45 @@ public class CameraController : MonoBehaviour
     public void OnEscape(InputAction.CallbackContext context)
     {
         if(context.canceled)
+            QuitPlanetTargeting();
+    }
+
+    public void QuitPlanetTargeting()
+    {
+        if (state == PlayerState.PlanetTargetting)
         {
-            if (state == PlayerState.PlanetTargetting)
-            {
-                state = PlayerState.FreeMove;
-                StartPlanetScaling();
-                rb.angularDrag = freeRoamDrag;
+            state = PlayerState.FreeMove;
+            StartPlanetScaling();
+            rb.angularDrag = freeRoamDrag;
 
-                //reset camera pos and clamp the rotations again
-                cam.transform.localPosition = Vector3.zero;
-                transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, 0f);
-                ClampXRotation();
+            //reset camera pos and clamp the rotations again
+            cam.transform.localPosition = Vector3.zero;
+            transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, transform.rotation.eulerAngles.y, 0f);
+            ClampXRotation();
 
-                //move to nearest zoom level
-                currentStep = GetNearestZoomLevel() + 1;
-                Vector3 moveDirection = cam.transform.forward;
+            //move to nearest zoom level
+            currentStep = GetNearestZoomLevel() + 1;
+            Vector3 moveDirection = cam.transform.forward;
 
-                //prevent the moveDirecton y from being too little a number and catapulting us thousands of units in the x or y direction when we use it to calculate the travel distance
-                if (moveDirection.y < 1f)
-                    moveDirection.y = 1f;
+            //prevent the moveDirecton y from being too little a number and catapulting us thousands of units in the x or y direction when we use it to calculate the travel distance
+            if (moveDirection.y < 1f)
+                moveDirection.y = 1f;
 
-                //move towards the nearest step using the forwards vector of the camera for a smoother feeling transition
-                float yDiff = (diff * ((float)currentStep / steps)) - transform.position.y;
-                transform.position = (transform.position + (moveDirection * (yDiff / Mathf.Abs(moveDirection.y)))) + new Vector3(0, yFloor, 0);
-                transform.LookAt(targetObject);
+            //move towards the nearest step using the forwards vector of the camera for a smoother feeling transition
+            float yDiff = (diff * ((float)currentStep / steps)) - transform.position.y;
+            transform.position = (transform.position + (moveDirection * (yDiff / Mathf.Abs(moveDirection.y)))) + new Vector3(0, yFloor, 0);
+            transform.LookAt(targetObject);
 
-                //disable position constraint
-                positionConstraint.constraintActive = false;
-                positionConstraint.RemoveSource(0);
-            }
-            else
-                Application.Quit();
+            //disable position constraint
+            positionConstraint.constraintActive = false;
+            positionConstraint.RemoveSource(0);
 
+            PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
+            if (planetDataScript != null)
+                planetDataScript.HidePlanetData();
         }
+        else
+            Application.Quit();
     }
 
     int GetNearestZoomLevel()

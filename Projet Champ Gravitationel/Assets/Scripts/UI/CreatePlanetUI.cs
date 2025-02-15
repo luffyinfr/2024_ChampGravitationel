@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 public class CreatePlanetUI : MonoBehaviour
 {
     #region Serializable Variables
-    [SerializeField] private GameObject createNewPlanetCanvas;
+    [SerializeField] private GameObject createNewPlanetCanvas = null;
     #endregion
 
     #region Variables
