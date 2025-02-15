@@ -107,7 +107,7 @@ public class PlanetManager : MonoBehaviour
     private PlanetInfo GetNextInfo(int planetIndex, double step)
     {
         PlanetInfo newInfo = planets[planetIndex].GetInfo();
-        Vector3 newAccel = CalculateAcceleration(planetIndex);
+        Vector3Do newAccel = CalculateAcceleration(planetIndex);
 
         double delta2half = step * step * 0.5f;
         double deltahalf = step * 0.5f;
@@ -127,9 +127,9 @@ public class PlanetManager : MonoBehaviour
         return newInfo;
     }
 
-    private Vector3 CalculateAcceleration(int currentPlanet)
+    private Vector3Do CalculateAcceleration(int currentPlanet)
     {
-        Vector3 result = new Vector3();
+        Vector3Do result = new Vector3Do();
         PlanetInfo info;
         double mass = 0.0;
         double resultX = 0.0;

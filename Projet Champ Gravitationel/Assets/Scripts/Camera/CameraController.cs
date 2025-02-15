@@ -67,6 +67,8 @@ public class CameraController : MonoBehaviour
     public UnityEvent startScaling;
     public UnityEvent stopScaling;
 
+    public GameObject planetDataCanvas = null;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -203,7 +205,7 @@ public class CameraController : MonoBehaviour
             UnityEngine.Vector3 projected = UnityEngine.Vector3.ProjectOnPlane(moveDirection, closestDir); // Flatten perpendicular to up/down
             projected.Normalize(); // Ensure unit length
 
-            // Rotate projected vector toward the closestDir by exactly 45°
+            // Rotate projected vector toward the closestDir by exactly 45ï¿½
             Quaternion rotation = Quaternion.AngleAxis(45, UnityEngine.Vector3.Cross(closestDir, projected));
             return (rotation * closestDir).normalized * moveDirection.magnitude; // Keep original magnitude
         }
@@ -231,6 +233,10 @@ public class CameraController : MonoBehaviour
                 targetPoint = targetObject.position;
                 targetTotalDistance = (targetObject.position - transform.position).magnitude;
                 zooming = true;
+
+                PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
+                if (planetDataScript != null)
+                    planetDataScript.ShowPlanetData(hit.collider.gameObject);
             }
         }
     }
@@ -287,12 +293,16 @@ public class CameraController : MonoBehaviour
     public void OnEscape(InputAction.CallbackContext context)
     {
         if(context.canceled)
+            QuitPlanetTargeting();
+    }
+
+    public void QuitPlanetTargeting()
+    {
+        if (state == PlayerState.PlanetTargetting)
         {
-            if (state == PlayerState.PlanetTargetting)
-            {
-                state = PlayerState.FreeMove;
-                StartPlanetScaling();
-                rb.angularDrag = freeRoamDrag;
+            state = PlayerState.FreeMove;
+            StartPlanetScaling();
+            rb.angularDrag = freeRoamDrag;
 
                 //reset camera pos and clamp the rotations again
                 cam.transform.localPosition = UnityEngine.Vector3.zero;
@@ -303,23 +313,25 @@ public class CameraController : MonoBehaviour
                 currentStep = GetNearestZoomLevel() + 1;
                 UnityEngine.Vector3 moveDirection = cam.transform.forward;
 
-                //prevent the moveDirecton y from being too little a number and catapulting us thousands of units in the x or y direction when we use it to calculate the travel distance
-                if (moveDirection.y < 1f)
-                    moveDirection.y = 1f;
+            //prevent the moveDirecton y from being too little a number and catapulting us thousands of units in the x or y direction when we use it to calculate the travel distance
+            if (moveDirection.y < 1f)
+                moveDirection.y = 1f;
 
                 //move towards the nearest step using the forwards vector of the camera for a smoother feeling transition
                 float yDiff = (diff * ((float)currentStep / steps)) - transform.position.y;
                 transform.position = (transform.position + (moveDirection * (yDiff / Mathf.Abs(moveDirection.y)))) + new UnityEngine.Vector3(0, yFloor, 0);
                 transform.LookAt(targetObject);
 
-                //disable position constraint
-                positionConstraint.constraintActive = false;
-                positionConstraint.RemoveSource(0);
-            }
-            else
-                Application.Quit();
+            //disable position constraint
+            positionConstraint.constraintActive = false;
+            positionConstraint.RemoveSource(0);
 
+            PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
+            if (planetDataScript != null)
+                planetDataScript.HidePlanetData();
         }
+        else
+            Application.Quit();
     }
 
     int GetNearestZoomLevel()

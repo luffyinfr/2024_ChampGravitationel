@@ -47,7 +47,7 @@ public class Planet : MonoBehaviour
         velZ = firstInfo.velZ;
     }
 
-    public void SetAccel(Vector3 newAccel)
+    public void SetAccel(Vector3Do newAccel)
     {
         accelX = newAccel.x;
         accelY = newAccel.y;

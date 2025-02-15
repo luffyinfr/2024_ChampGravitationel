@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 
-public struct Vector3
+public struct Vector3Do
 {
     public double x, y, z;
 }
