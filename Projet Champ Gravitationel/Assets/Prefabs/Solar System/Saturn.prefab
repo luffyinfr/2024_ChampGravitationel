@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1036831178808976149}
   - component: {fileID: 8470676717735318825}
   - component: {fileID: 5744603431993295685}
+  - component: {fileID: 1858636779161596928}
   m_Layer: 0
   m_Name: Saturn
   m_TagString: Selectable
@@ -134,6 +135,19 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 5.6834e+26
   _name: Saturne
+--- !u!114 &1858636779161596928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1845307493486961703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fcd7f476c1792e448c155eb669ea346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effect: {fileID: 1140418363118149786}
 --- !u!1 &8147290309041551429
 GameObject:
   m_ObjectHideFlags: 0

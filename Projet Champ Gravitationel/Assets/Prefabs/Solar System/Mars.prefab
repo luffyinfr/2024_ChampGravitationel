@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1583423678177861381}
   - component: {fileID: 7948575574465646226}
   - component: {fileID: 2993909670417085819}
+  - component: {fileID: 44880066869046004}
   m_Layer: 0
   m_Name: Mars
   m_TagString: Selectable
@@ -133,6 +134,19 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 6.44171e+23
   _name: Mars
+--- !u!114 &44880066869046004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6579292572391937350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fcd7f476c1792e448c155eb669ea346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effect: {fileID: 2612038688326222440}
 --- !u!1 &8963160827046932534
 GameObject:
   m_ObjectHideFlags: 0
