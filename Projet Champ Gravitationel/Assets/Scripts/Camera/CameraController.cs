@@ -220,25 +220,37 @@ public class CameraController : MonoBehaviour
             if (!Physics.Raycast(ray, out RaycastHit hit))
             {
                 Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
-                return; 
+                return;
             }
             Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
-            if (hit.collider.tag == "Selectable")   
+            if (hit.collider.tag == "Selectable")
             {
-                Debug.Log("Selected " + hit.collider.name);
-                targetObject = hit.collider.transform;
-                state = PlayerState.PlanetTargetting;
-                StopPlanetScaling();
-                rb.angularDrag = planetLookingDrag;
-                targetPoint = targetObject.position;
-                targetTotalDistance = (targetObject.position - transform.position).magnitude;
-                zooming = true;
-
-                PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
-                if (planetDataScript != null)
-                    planetDataScript.ShowPlanetData(hit.collider.gameObject);
+                TargetPlanet(hit.collider.gameObject);
             }
         }
+    }
+
+    public void TargetPlanet(GameObject _planet)
+    {
+        if (targetObject)
+        {
+            if (targetObject.name == _planet.name)
+                return;
+        }
+        QuitPlanetTargeting();
+
+        Debug.Log("Selected " + _planet.name);
+        targetObject = _planet.transform;
+        state = PlayerState.PlanetTargetting;
+        StopPlanetScaling();
+        rb.angularDrag = planetLookingDrag;
+        targetPoint = targetObject.position;
+        targetTotalDistance = (targetObject.position - transform.position).magnitude;
+        zooming = true;
+
+        PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
+        if (planetDataScript != null)
+            planetDataScript.ShowPlanetData(_planet.gameObject);
     }
 
     public void OnRightMouse(InputAction.CallbackContext context)
@@ -329,6 +341,7 @@ public class CameraController : MonoBehaviour
             PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
             if (planetDataScript != null)
                 planetDataScript.HidePlanetData();
+            targetObject = null;
         }
         else
             Application.Quit();
