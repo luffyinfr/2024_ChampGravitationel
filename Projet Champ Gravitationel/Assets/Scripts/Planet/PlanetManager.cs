@@ -33,15 +33,15 @@ public class PlanetManager : MonoBehaviour
 
         //adding the sun separately
         planets.Add(sun.GetComponent<Planet>());
-        planetObjects[0] = Instantiate(sun, new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
-        planets[0] = planetObjects[0].GetComponent<Planet>();
+        planetObjects.Add(Instantiate(sun, new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity));
+        planets[0] = planetObjects[^1].GetComponent<Planet>();
         SceneDefinition.instance.SetSun(planetObjects[0].transform);
 
         for (int i = 0; i < planetCount; ++i)
         {
             planets.Add(planetObjects[i].GetComponent<Planet>());
-            planetObjects[i+1] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
-            planets[i + 1] = planetObjects[i+1].GetComponent<Planet>();
+            planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
+            planets[i + 1] = planetObjects[i].GetComponent<Planet>();
 
             //planetInfos.Add(new List<PlanetInfo>());
             //currentInfo = planetFirstInfos[i];

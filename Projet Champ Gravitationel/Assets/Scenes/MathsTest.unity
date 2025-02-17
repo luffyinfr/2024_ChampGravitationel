@@ -897,7 +897,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -338.8989
+      value: -351.0042
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1336,6 +1336,12 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
+--- !u!1 &1838045854 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3545386965270045337, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+    type: 3}
+  m_PrefabInstance: {fileID: 1656523724}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1916011945
 GameObject:
   m_ObjectHideFlags: 0
@@ -1561,7 +1567,7 @@ MonoBehaviour:
   stopScaling:
     m_PersistentCalls:
       m_Calls: []
-  planetDataCanvas: {fileID: 0}
+  planetDataCanvas: {fileID: 1838045854}
 --- !u!4 &2109544122
 Transform:
   m_ObjectHideFlags: 0
