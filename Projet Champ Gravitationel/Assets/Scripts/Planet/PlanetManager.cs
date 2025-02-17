@@ -174,14 +174,101 @@ public class PlanetManager : MonoBehaviour
         return result;
     }
 
+    private UnityEngine.Vector3 GetAccelerationForPoint(UnityEngine.Vector3 pos)
+    {
+        UnityEngine.Vector3 result = new UnityEngine.Vector3();
+        PlanetInfo info;
+        double mass = 0.0;
+        double resultX = 0.0;
+        double resultY = 0.0;
+        double resultZ = 0.0;
+        double currentPosX = ToM(pos.x);
+        double currentPosY = ToM(pos.y);
+        double currentPosZ = ToM(pos.z);
+        double distVecX = 0.0;
+        double distVecY = 0.0;
+        double distVecZ = 0.0;
+        double norm = 0.0;
+        double norm3 = 0.0;
+
+        /*
+         * ill need to make this in the compute shader
+        RWStructuredBuffer<float4> to replace the current pos(Loose precision but gain efficiency)
+        for the planet info:
+        - RWStructuredBuffer<float4> for the planet's positions
+        - a float for the gravitational constant
+        - RWStructuredBuffer<float> for the mass for each planet
+        - functions to replicate the ToUA and ToM functions
+        */
+
+
+
+        for (int i = 0; i < planetCount; ++i)
+        {
+
+            info = planets[i].GetInfo();
+            mass = planets[i].mass;
+
+            distVecX = info.posX - currentPosX;
+            distVecY = info.posY - currentPosY;
+            distVecZ = info.posZ - currentPosZ;
+            norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+            norm3 = norm * Math.Sqrt(norm);
+
+            resultX += gravitationalConstant * mass * distVecX / norm3;
+            resultY += gravitationalConstant * mass * distVecY / norm3;
+            resultZ += gravitationalConstant * mass * distVecZ / norm3;
+        }
+
+        result.x = ToUA(resultX); result.y = ToUA(resultY); result.z = ToUA(resultZ);
+        return result;
+    }
+
+    private UnityEngine.Vector3 GetAccelerationForPointPlanet(UnityEngine.Vector3 pos, int planetId)
+    {
+        UnityEngine.Vector3 result = new UnityEngine.Vector3();
+        PlanetInfo info;
+        double mass = 0.0;
+        double resultX = 0.0;
+        double resultY = 0.0;
+        double resultZ = 0.0;
+        double currentPosX = ToM(pos.x);
+        double currentPosY = ToM(pos.y);
+        double currentPosZ = ToM(pos.z);
+        double distVecX = 0.0;
+        double distVecY = 0.0;
+        double distVecZ = 0.0;
+        double norm = 0.0;
+        double norm3 = 0.0;
+
+
+        info = planets[planetId].GetInfo();
+        mass = planets[planetId].mass;
+
+        distVecX = info.posX - currentPosX;
+        distVecY = info.posY - currentPosY;
+        distVecZ = info.posZ - currentPosZ;
+        norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+        norm3 = norm * Math.Sqrt(norm);
+
+        resultX += gravitationalConstant * mass * distVecX / norm3;
+        resultY += gravitationalConstant * mass * distVecY / norm3;
+        resultZ += gravitationalConstant * mass * distVecZ / norm3;
+
+        result.x = ToUA(resultX); result.y = ToUA(resultY); result.z = ToUA(resultZ);
+        return result;
+    }
+
+    //Reel a Unity
     public float ToUA(double dist) // unité astronomique (distance)
     {
         return (float)(dist / 1.495978707e8 * 3f);
     }
 
+    //Unity a Reel
     public double ToM(float dist) // metre (distance)
     {
-        return dist * 1.495978707e11;
+        return dist * 1.495978707e8 * 3f;
     }
 
     public float ToMA(double mass) // masse astronomique (masse)

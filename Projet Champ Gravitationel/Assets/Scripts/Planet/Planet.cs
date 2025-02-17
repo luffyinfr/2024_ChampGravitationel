@@ -8,6 +8,8 @@ public class Planet : MonoBehaviour
 {
     private PlanetFirstInfo firstInfo;
 
+    public int id { get; private set; }
+
     public double posX = 0.0, posY = 0.0, posZ = 0.0;
     public double velX = 0.0, velY = 0.0, velZ = 0.0;
     public double accelX = 0.0, accelY = 0.0, accelZ = 0.0;
@@ -82,5 +84,10 @@ public class Planet : MonoBehaviour
         info.oldAccelX = oldAccelX; info.oldAccelY = oldAccelY; info.oldAccelZ = oldAccelZ;
 
         return info;
+    }
+
+    public void SetID(int id)
+    {
+        this.id = id;
     }
 }

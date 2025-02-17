@@ -1,0 +1,62 @@
+#pragma kernel CSMain
+
+// Arrow Data Buffer
+RWStructuredBuffer<float4> arrowPositions;
+RWStructuredBuffer<float4> arrowDirections;
+RWStructuredBuffer<float4> arrowColors;
+
+int planetCount;
+RWStructuredBuffer<float4> planetPos;
+RWStructuredBuffer<float> planetMass;
+float gravitationalConstant;
+
+float ToM(float dist)
+{
+    return dist / 1.495978707e8 * 3;
+}
+
+float ToUA(float dist)
+{
+    return dist / 1.495978707e8 * 3;
+}
+
+// Thread Dispatch Size
+[numthreads(256, 1, 1)] // 256 arrows per thread group
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= arrowPositions.Length) return;
+
+    float currentPosX = ToM(arrowPositions[id.x].x);
+    float currentPosY = ToM(arrowPositions[id.x].y);
+    float currentPosZ = ToM(arrowPositions[id.x].z);
+
+    float distVecX = 0;
+    float distVecY = 0;
+    float distVecZ = 0;
+    
+    float mass = 0;
+    float norm = 0;
+    float norm3 = 0;
+
+    float resultX = 0.0;
+    float resultY = 0.0;
+    float resultZ = 0.0;
+
+    for(int i = 0; i < planetCount; i++)
+    {
+        mass = planetMass[i];
+        distVecX = planetPos[i].x - currentPosX;
+        distVecY = planetPos[i].y - currentPosY;
+        distVecZ = planetPos[i].z - currentPosZ;
+
+        norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+        norm3 = norm * sqrt(norm);
+
+        resultX += gravitationalConstant * mass * distVecX / norm3;
+        resultY += gravitationalConstant * mass * distVecY / norm3;
+        resultZ += gravitationalConstant * mass * distVecZ / norm3;
+    }
+
+    arrowDirections[id.x] = float4(resultX, resultY, resultZ, 0);
+}
+
