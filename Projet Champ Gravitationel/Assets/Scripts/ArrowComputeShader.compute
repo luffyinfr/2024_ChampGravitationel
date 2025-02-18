@@ -2,7 +2,6 @@
 
 // Arrow Data Buffer
 RWStructuredBuffer<float4> arrowPositions;
-RWStructuredBuffer<float4> arrowDirections;
 
 int planetCount;
 RWStructuredBuffer<float4> planetPos;
@@ -11,7 +10,7 @@ float gravitationalConstant;
 
 float ToM(float dist)
 {
-    return dist / 1.495978707e8 * 3;
+    return dist * 1.495978707e8 * 3;
 }
 
 float ToUA(float dist)
@@ -23,11 +22,11 @@ float ToUA(float dist)
 [numthreads(256, 1, 1)] // 256 arrows per thread group
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
-    if (id.x >= arrowPositions.Length) return;
+    if (id.x*2 >= arrowPositions.Length) return;
 
-    float currentPosX = ToM(arrowPositions[id.x].x);
-    float currentPosY = ToM(arrowPositions[id.x].y);
-    float currentPosZ = ToM(arrowPositions[id.x].z);
+    float currentPosX = ToM(arrowPositions[id.x*2].x);
+    float currentPosY = ToM(arrowPositions[id.x * 2].y);
+    float currentPosZ = ToM(arrowPositions[id.x * 2].z);
 
     float distVecX = 0;
     float distVecY = 0;
@@ -41,7 +40,7 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     float resultY = 0.0;
     float resultZ = 0.0;
 
-    for(int i = 0; i < planetCount; i++)
+    for(int i = 0; i < 10; i++)
     {
         mass = planetMass[i];
         distVecX = planetPos[i].x - currentPosX;
@@ -55,7 +54,8 @@ void CSMain(uint3 id : SV_DispatchThreadID)
         resultY += gravitationalConstant * mass * distVecY / norm3;
         resultZ += gravitationalConstant * mass * distVecZ / norm3;
     }
-
-    arrowDirections[id.x] = float4(resultX, resultY, resultZ, 0);
+    float3 result = normalize(float3(ToUA(resultX), ToUA(resultY), ToUA(resultZ)))*20;
+    arrowPositions[id.x * 2 + 1] = float4(arrowPositions[id.x * 2].x, arrowPositions[id.x * 2].y, arrowPositions[id.x * 2].z, 0) + float4(result,0);
+    //arrowPositions[id.x * 2 + 1] = float4(arrowPositions[id.x * 2].x, arrowPositions[id.x * 2].y, arrowPositions[id.x * 2].z, 0) + float4(0, 1, 0, 0);
 }
 

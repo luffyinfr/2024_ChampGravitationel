@@ -1,12 +1,17 @@
+using Unity.Mathematics;
+using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
 
 public class ArrowRenderer : MonoBehaviour
 {
     public ComputeShader computeShader;
     public Material arrowMaterial;
-    private int arrowCount; 
+    public int arrowCount;
 
-    private ComputeBuffer positionBuffer, directionBuffer, planetBuffer, planetMassBuffer;
+    private int planetCount;
+
+    private ComputeBuffer positionBuffer, planetBuffer, planetMassBuffer;
     private Vector4[] positions, directions, colors;
 
     //workaround to make a variable with a custom get/set display in the inspector
@@ -24,7 +29,7 @@ public class ArrowRenderer : MonoBehaviour
         }
     }
 
-    [SerializeField] private int gridDensity = 10;
+    [SerializeField] private int gridDensity = 1000;
     public int GridDensity
     {
         get
@@ -34,7 +39,7 @@ public class ArrowRenderer : MonoBehaviour
         set
         {
             gridDensity = value;
-            arrowCount = gridDensity * gridDensity;
+            arrowCount = value * value;
             CalculateArrowPositions();
         }
     }
@@ -50,7 +55,7 @@ public class ArrowRenderer : MonoBehaviour
     {
         arrowCount = gridDensity * gridDensity;
 
-        positions = new Vector4[arrowCount];
+        positions = new Vector4[arrowCount*2];
 
         float posDiff = gridSize / gridDensity; //distance separating each arrow
         Vector3 cornerPos = new Vector3(transform.position.x-gridSize / 2, transform.position.y, transform.position.z - gridSize / 2); //side of grid
@@ -61,7 +66,7 @@ public class ArrowRenderer : MonoBehaviour
             float xPos = cornerPos.x + x * posDiff; //to not recalculate it hundreds of times
             for (int z = 0; z < gridDensity; z++)
             {
-                positions[id] = new Vector4(xPos, yPos, cornerPos.z + z * posDiff);
+                positions[id*2] = new Vector4(xPos, yPos, cornerPos.z + z * posDiff);
                 id += 1;
             }
         }
@@ -69,40 +74,36 @@ public class ArrowRenderer : MonoBehaviour
         //release old buffers
         if(positionBuffer != null)
             positionBuffer.Release();
-        if(directionBuffer != null)
-            directionBuffer.Release();
 
         //we have to recreate the buffer to change its size
-        positionBuffer = new ComputeBuffer(arrowCount, sizeof(float) * 4);
-        directionBuffer = new ComputeBuffer(arrowCount, sizeof(float) * 4);
+        positionBuffer = new ComputeBuffer(arrowCount*2, sizeof(float) * 4);
 
         directions = new Vector4[arrowCount];
 
         //finally, send the data to the GPU and bind the buffers to the compute shader
         positionBuffer.SetData(positions);
-        directionBuffer.SetData(directions);
 
         computeShader.SetBuffer(0, "arrowPositions", positionBuffer);
-        computeShader.SetBuffer(0, "arrowDirections", directionBuffer);
     }
 
     void Update()
     {
+        //RenderDoc.BeginCaptureRenderDoc(EditorWindow.focusedWindow);
         // Run Compute Shader (arrowCount / 256 thread groups)
-        computeShader.Dispatch(0, Mathf.CeilToInt(arrowCount / 256f), 1, 1);
+        int size = Mathf.Clamp(arrowCount / 256, 1, 100000000);
+        computeShader.Dispatch(0, size, 1, 1);
+        //RenderDoc.EndCaptureRenderDoc(EditorWindow.focusedWindow);
 
         // Use DrawProcedural to render arrows
         arrowMaterial.SetBuffer("positionBuffer", positionBuffer);
-        Vector4[] DebugData = new Vector4[arrowCount];
-        directionBuffer.GetData(DebugData);
-        arrowMaterial.SetBuffer("directionBuffer", directionBuffer);
+        Vector4[] debug = new Vector4[arrowCount * 2];
+        positionBuffer.GetData(debug);
         Graphics.DrawProcedural(arrowMaterial, new Bounds(Vector3.zero, Vector3.one * gridSize/2), MeshTopology.Lines, arrowCount);
     }
 
 
     public void SetupPlanetPosBuffer(Vector4[] planetPositions)
     {
-        planetBuffer = new ComputeBuffer(planetPositions.Length, sizeof(float) * 4);
         planetBuffer.SetData(planetPositions);
         computeShader.SetBuffer(0, "planetPos", planetBuffer);
     }
@@ -129,6 +130,7 @@ public class ArrowRenderer : MonoBehaviour
             planetBuffer.Release();
         if (planetMassBuffer != null)
             planetBuffer.Release();
+        planetCount = count;
         planetBuffer = new ComputeBuffer(count, sizeof(float) * 4);
         planetMassBuffer = new ComputeBuffer(count, sizeof(float));
 
@@ -149,7 +151,6 @@ public class ArrowRenderer : MonoBehaviour
     void OnDestroy()
     {
         positionBuffer.Release();
-        directionBuffer.Release();
         planetBuffer.Release();
         planetMassBuffer.Release();
     }
