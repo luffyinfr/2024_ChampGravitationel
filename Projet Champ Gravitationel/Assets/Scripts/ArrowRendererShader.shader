@@ -12,12 +12,13 @@ Shader "Unlit/ArrowRendererShader"
             #include "UnityCG.cginc"
 
             StructuredBuffer<float4> positionBuffer;
-            StructuredBuffer<float4> colorBuffer;
+            StructuredBuffer<float4> directionBuffer;
 
             float thickness = 0.02; // Arrow thickness
 
             struct v2g {
                 float4 pos : POSITION;
+                float3 direction : TEXCOORD0;
                 float4 color : COLOR;
             };
 
@@ -30,7 +31,8 @@ Shader "Unlit/ArrowRendererShader"
             {
                 v2g o;
                 o.pos = positionBuffer[id];
-                o.color = colorBuffer[id];
+                o.direction = directionBuffer[id].xyz; 
+                o.color = (1,1,1,1);
                 return o;
             }
 
@@ -39,10 +41,8 @@ Shader "Unlit/ArrowRendererShader"
             void geom(line v2g input[2], inout TriangleStream<g2f> triStream)
             {
                 float3 startPos = input[0].pos.xyz;
-                float3 endPos = input[1].pos.xyz;
-                
-                // Compute the arrow direction
-                float3 direction = normalize(endPos - startPos);
+                float3 direction = normalize(input[0].direction);
+                float3 endPos = startPos + direction; // Compute end position
 
                 // Compute a perpendicular vector for thickness
                 float3 up = float3(0, 1, 0);  // Default up vector

@@ -3,7 +3,6 @@
 // Arrow Data Buffer
 RWStructuredBuffer<float4> arrowPositions;
 RWStructuredBuffer<float4> arrowDirections;
-RWStructuredBuffer<float4> arrowColors;
 
 int planetCount;
 RWStructuredBuffer<float4> planetPos;

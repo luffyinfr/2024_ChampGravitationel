@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using UnityEngine;
 
@@ -21,6 +22,8 @@ public class PlanetManager : MonoBehaviour
     private int planetCount = 0;
     //private bool play = false;
 
+    public ArrowRenderer arrowRenderer;
+
     private void Awake()
     {
         //planetInfos = new List<List<PlanetInfo>>();
@@ -29,19 +32,21 @@ public class PlanetManager : MonoBehaviour
         radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
 
         //PlanetFirstInfo currentInfo;
-        planetCount = planetObjects.Count;
+        planetCount = planetObjects.Count+1;
 
         //adding the sun separately
-        planets.Add(sun.GetComponent<Planet>());
-        planetObjects.Add(Instantiate(sun, new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity));
-        planets[0] = planetObjects[^1].GetComponent<Planet>();
+        Planet sunPlanet = sun.GetComponent<Planet>();
+        planets.Add(sunPlanet);
+        planetObjects.Insert(0, Instantiate(sun, new UnityEngine.Vector3(ToUA(sunPlanet.posX), ToUA(sunPlanet.posY), ToUA(sunPlanet.posZ)), UnityEngine.Quaternion.identity));
+        planets[0] = planetObjects[0].GetComponent<Planet>();
         SceneDefinition.instance.SetSun(planetObjects[0].transform);
 
-        for (int i = 0; i < planetCount; ++i)
+        for (int i = 1; i < planetCount; ++i)
         {
-            planets.Add(planetObjects[i].GetComponent<Planet>());
-            planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
-            planets[i + 1] = planetObjects[i].GetComponent<Planet>();
+            Planet planet = planetObjects[i].GetComponent<Planet>();
+            planets.Add(planet);
+            planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planet.posX), ToUA(planet.posY), ToUA(planet.posZ)), UnityEngine.Quaternion.identity);
+            planets[i] = planetObjects[i].GetComponent<Planet>();
 
             //planetInfos.Add(new List<PlanetInfo>());
             //currentInfo = planetFirstInfos[i];
@@ -50,6 +55,10 @@ public class PlanetManager : MonoBehaviour
             //planetObjects[i].transform.localScale = ToVec3(ToRA(currentInfo.radius));
         }
 
+        arrowRenderer.SetPlanetCount(planetCount);  
+        arrowRenderer.SetupPlanetPosBuffer(GetPlanetPos());
+        arrowRenderer.SetupPlanetMass(GetPlanetMass());
+        arrowRenderer.SetGravitationalConstant((float)gravitationalConstant);
     }
 
     // Start is called before the first frame update
@@ -72,6 +81,7 @@ public class PlanetManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        arrowRenderer.SendPlanetPosition(GetPlanetPos()); //update planet positions
         //for (int i = 0; i < planetCount; ++i)
         //    planetInfos[i].Add(GetNextInfo(i, step));
     }
@@ -256,6 +266,28 @@ public class PlanetManager : MonoBehaviour
         resultZ += gravitationalConstant * mass * distVecZ / norm3;
 
         result.x = ToUA(resultX); result.y = ToUA(resultY); result.z = ToUA(resultZ);
+        return result;
+    }
+
+    public UnityEngine.Vector4[] GetPlanetPos()
+    {
+        UnityEngine.Vector4[] result = new UnityEngine.Vector4[planetCount];
+        foreach(Planet planet in planets)
+        {
+            result.Append(new UnityEngine.Vector4(ToUA(planet.posX), ToUA(planet.posY), ToUA(planet.posZ)));
+        }
+        return result;
+    }
+
+    public float[] GetPlanetMass()
+    {
+        float[] result = new float[planetCount];
+        int a = 0;
+        foreach (Planet planet in planets)
+        {
+            result[a] = (float)planet.mass;
+            a++;
+        }
         return result;
     }
 

@@ -320,6 +320,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   computeShader: {fileID: 7200000, guid: eb8d1c2d8c94e0d4ca81e818be097fdd, type: 3}
   arrowMaterial: {fileID: 2100000, guid: 6de7b4b364aea6c4e95fd5216c4dd384, type: 2}
+  gridSize: 1000
+  gridDensity: 10
 --- !u!4 &318861950
 Transform:
   m_ObjectHideFlags: 0
@@ -943,7 +945,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -351.0042
+      value: -338.89896
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1398,6 +1400,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1916011947}
   - component: {fileID: 1916011946}
+  - component: {fileID: 1916011948}
   m_Layer: 0
   m_Name: PlanetManager
   m_TagString: Untagged
@@ -1429,6 +1432,7 @@ MonoBehaviour:
   - {fileID: 1845307493486961703, guid: 715b8ed155c8f9a4abb34502b27d179c, type: 3}
   - {fileID: 4893631125426307363, guid: 477a8c5a3597a7443a8e39f762352b97, type: 3}
   - {fileID: 3210443165507532614, guid: 76a104906093b5e46b397d037776391a, type: 3}
+  arrowRenderer: {fileID: 1916011948}
 --- !u!4 &1916011947
 Transform:
   m_ObjectHideFlags: 0
@@ -1444,6 +1448,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1916011948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916011945}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b8088fc1e3b8d04ea1ba9621d9fdffc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  computeShader: {fileID: 7200000, guid: eb8d1c2d8c94e0d4ca81e818be097fdd, type: 3}
+  arrowMaterial: {fileID: 2100000, guid: 6de7b4b364aea6c4e95fd5216c4dd384, type: 2}
+  gridSize: 1000
+  gridDensity: 100
 --- !u!1001 &2036317201
 PrefabInstance:
   m_ObjectHideFlags: 0
