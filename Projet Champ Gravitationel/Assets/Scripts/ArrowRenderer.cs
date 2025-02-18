@@ -84,6 +84,7 @@ public class ArrowRenderer : MonoBehaviour
         positionBuffer.SetData(positions);
 
         computeShader.SetBuffer(0, "arrowPositions", positionBuffer);
+        computeShader.SetInt("planetToFocus", 3);
     }
 
     void Update()
@@ -140,6 +141,16 @@ public class ArrowRenderer : MonoBehaviour
     public void SetGravitationalConstant(float constant)
     {
         computeShader.SetFloat("gravitationalConstant", constant);
+    }
+
+    public void FocusOnPlanet(int planetId)
+    {
+        computeShader.SetInt("planetToFocus", planetId);
+    }
+    
+    public void CancelFocus()
+    {
+        computeShader.SetInt("planetToFocus", -1);
     }
 
     private void OnDrawGizmosSelected()

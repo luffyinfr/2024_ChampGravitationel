@@ -272,9 +272,11 @@ public class PlanetManager : MonoBehaviour
     public UnityEngine.Vector4[] GetPlanetPos()
     {
         UnityEngine.Vector4[] result = new UnityEngine.Vector4[planetCount];
+        int a = 0;
         foreach(Planet planet in planets)
         {
-            result.Append(new UnityEngine.Vector4(ToUA(planet.posX), ToUA(planet.posY), ToUA(planet.posZ)));
+            result[a] = new UnityEngine.Vector4((float)planet.posX, (float)planet.posY, (float)planet.posZ);
+            a++;
         }
         return result;
     }

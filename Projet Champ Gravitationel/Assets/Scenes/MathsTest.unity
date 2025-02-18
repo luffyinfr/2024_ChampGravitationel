@@ -289,54 +289,6 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 139927935}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &318861948
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 318861950}
-  - component: {fileID: 318861949}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &318861949
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 318861948}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b8088fc1e3b8d04ea1ba9621d9fdffc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  computeShader: {fileID: 7200000, guid: eb8d1c2d8c94e0d4ca81e818be097fdd, type: 3}
-  arrowMaterial: {fileID: 2100000, guid: 6de7b4b364aea6c4e95fd5216c4dd384, type: 2}
-  gridSize: 1000
-  gridDensity: 10
---- !u!4 &318861950
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 318861948}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &367666018
 GameObject:
   m_ObjectHideFlags: 0
@@ -945,7 +897,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -351.00424
+      value: -351.0042
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1462,8 +1414,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   computeShader: {fileID: 7200000, guid: eb8d1c2d8c94e0d4ca81e818be097fdd, type: 3}
   arrowMaterial: {fileID: 2100000, guid: 6de7b4b364aea6c4e95fd5216c4dd384, type: 2}
-  gridSize: 1000
-  gridDensity: 1000
+  arrowCount: 0
+  gridSize: 10000
+  gridDensity: 250
 --- !u!1001 &2036317201
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2273,4 +2226,3 @@ SceneRoots:
   - {fileID: 1916011947}
   - {fileID: 1668556949}
   - {fileID: 367666020}
-  - {fileID: 318861950}
