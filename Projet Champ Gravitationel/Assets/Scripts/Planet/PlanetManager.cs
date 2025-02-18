@@ -7,27 +7,19 @@ using UnityEngine;
 
 public class PlanetManager : MonoBehaviour
 {
-    //public Planet planetScript;
-    //public List<PlanetFirstInfo> planetFirstInfos;
     public double step = 3600.0;
 
-    
-    //private List<List<PlanetInfo>> planetInfos;
     private List<Planet> planets;
     public List<GameObject> planetObjects;
     private double gravitationalConstant = 6.6743e-11;
     private float radiusExponent;
     private int planetCount = 0;
-    //private bool play = false;
 
     private void Awake()
     {
-        //planetInfos = new List<List<PlanetInfo>>();
         planets = new List<Planet>();
-        //planetObjects = new List<GameObject>();
         radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
 
-        //PlanetFirstInfo currentInfo;
         planetCount = planetObjects.Count;
 
         for (int i = 0; i < planetCount; ++i)
@@ -35,12 +27,6 @@ public class PlanetManager : MonoBehaviour
             planets.Add(planetObjects[i].GetComponent<Planet>());
             planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
             planets[i] = planetObjects[i].GetComponent<Planet>();
-
-            //planetInfos.Add(new List<PlanetInfo>());
-            //currentInfo = planetFirstInfos[i];
-
-            //planetObjects.Add();
-            //planetObjects[i].transform.localScale = ToVec3(ToRA(currentInfo.radius));
         }
 
     }
@@ -48,83 +34,75 @@ public class PlanetManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        //for (int i = 0; i < planetCount; ++i)
-        //{
-        //    planets.Add(planetObjects[i].GetComponent<Planet>());
-        //    planets[i].Init(planetFirstInfos[i]);
-        //    //planetInfos[i].Add(planets[i].GetInfo());
-        //}
-
         for (int i = 0; i < planetCount; ++i)
         {
             planets[i].SetAccel(CalculateAcceleration(i));
-            //planetInfos[i].Add(planets[i].GetInfo());
         }
     }
 
     // Update is called once per frame
     void Update()
     {
-        //for (int i = 0; i < planetCount; ++i)
-        //    planetInfos[i].Add(GetNextInfo(i, step));
     }
 
     private void FixedUpdate()
     {
-        //if (Input.GetMouseButtonDown(0))
-        //    play = true;
-
-        //if (play)
-        //{
-        //    for (int i = 0; i < planetCount; ++i)
-        //    {
-        //        UnityEngine.Vector3 newPos = new UnityEngine.Vector3();
-        //        newPos.x = ToUA(planetInfos[i][5].posX); newPos.y = ToUA(planetInfos[i][5].posY); newPos.z = ToUA(planetInfos[i][5].posZ);
-        //        planetObjects[i].transform.position = newPos;
-
-        //        for (int j = 0; j < 6; ++j)
-        //            planetInfos[i].RemoveAt(j);
-        //    }
-        //}
-
-        List<PlanetInfo> test = new List<PlanetInfo>();
+        List<PlanetInfo> newInfo = new List<PlanetInfo>(new PlanetInfo[planetCount]);
         UnityEngine.Vector3 newPos = new UnityEngine.Vector3();
+        int id = 0;
 
-        for (int i = 0; i < planetCount; ++i)
+        for (; id < planetCount; ++id)
         {
-            test.Add(GetNextInfo(i, step));
-            planetObjects[i].transform.position = newPos;
+            newInfo[id] = planets[id].GetInfo();
+            newInfo[id] = GetNextPos(id, step, newInfo[id]);
+
+            newPos = new UnityEngine.Vector3(ToUA(newInfo[id].posX), ToUA(newInfo[id].posY), ToUA(newInfo[id].posZ));
+            planetObjects[id].transform.position = newPos;
+            planets[id].SetInfo(newInfo[id]);
         }
 
-        for (int i = 0; i < planetCount; ++i)
+        id = 0;
+
+        for (; id < planetCount; ++id)
         {
-            planets[i].SetInfo(test[i]);
-            newPos = new UnityEngine.Vector3(ToUA(test[i].posX), ToUA(test[i].posY), ToUA(test[i].posZ));
-            planetObjects[i].transform.position = newPos;
+            newInfo[id] = GetNextAccel(id, step, newInfo[id]);
+            newInfo[id] = GetNextVel(id, step, newInfo[id]);
+
+            planets[id].SetInfo(newInfo[id]);
         }
     }
 
-    private PlanetInfo GetNextInfo(int planetIndex, double step)
+    private PlanetInfo GetNextPos(int planetIndex, double step, PlanetInfo info)
     {
-        PlanetInfo newInfo = planets[planetIndex].GetInfo();
+        double delta2half = step * step * 0.5f;
+
+        info.posX += info.velX * step + info.accelX * delta2half;
+        info.posY += info.velY * step + info.accelY * delta2half;
+        info.posZ += info.velZ * step + info.accelZ * delta2half;
+
+        return info;
+    }
+
+    private PlanetInfo GetNextAccel(int planetIndex, double step, PlanetInfo info)
+    {
         Vector3Do newAccel = CalculateAcceleration(planetIndex);
 
-        double delta2half = step * step * 0.5f;
+        info.oldAccelX = info.accelX; info.accelX = newAccel.x;
+        info.oldAccelY = info.accelY; info.accelY = newAccel.y;
+        info.oldAccelZ = info.accelZ; info.accelZ = newAccel.z;
+
+        return info;
+    }
+
+    private PlanetInfo GetNextVel(int planetIndex, double step, PlanetInfo info)
+    {
         double deltahalf = step * 0.5f;
 
-        newInfo.posX += newInfo.velX * step + newInfo.accelX * delta2half;
-        newInfo.oldAccelX = newInfo.accelX; newInfo.accelX = newAccel.x;
-        newInfo.velX += (newInfo.oldAccelX + newInfo.accelX) * deltahalf;
+        info.velX += (info.oldAccelX + info.accelX) * deltahalf;
+        info.velY += (info.oldAccelY + info.accelY) * deltahalf;
+        info.velZ += (info.oldAccelZ + info.accelZ) * deltahalf;
 
-        newInfo.posY += newInfo.velY * step + newInfo.accelY * delta2half;
-        newInfo.oldAccelY = newInfo.accelY; newInfo.accelY = newAccel.y;
-        newInfo.velY += (newInfo.oldAccelY + newInfo.accelY) * deltahalf;
-
-        newInfo.posZ += newInfo.velZ * step + newInfo.accelZ * delta2half;
-        newInfo.oldAccelZ = newInfo.accelZ; newInfo.accelZ = newAccel.z;
-        newInfo.velZ += (newInfo.oldAccelZ + newInfo.accelZ) * deltahalf;
-
-        return newInfo;
+        return info;
     }
 
     private Vector3Do CalculateAcceleration(int currentPlanet)
@@ -132,17 +110,12 @@ public class PlanetManager : MonoBehaviour
         Vector3Do result = new Vector3Do();
         PlanetInfo info;
         double mass = 0.0;
-        double resultX = 0.0;
-        double resultY = 0.0;
-        double resultZ = 0.0;
+        double resultX = 0.0, resultY = 0.0, resultZ = 0.0;
         double currentPosX = planets[currentPlanet].posX;
         double currentPosY = planets[currentPlanet].posY;
         double currentPosZ = planets[currentPlanet].posZ;
-        double distVecX = 0.0;
-        double distVecY = 0.0;
-        double distVecZ = 0.0;
-        double norm = 0.0;
-        double norm3 = 0.0;
+        double distVecX = 0.0, distVecY = 0.0, distVecZ = 0.0;
+        double norm = 0.0, norm3 = 0.0;
 
         for (int i = 0; i < planetCount; ++i)
         {
