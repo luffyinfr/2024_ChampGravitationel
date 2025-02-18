@@ -10,6 +10,7 @@ public class PlanetManager : MonoBehaviour
     public double step = 3600.0;
 
     private List<Planet> planets;
+    public GameObject sun;
     public List<GameObject> planetObjects;
     private double gravitationalConstant = 6.6743e-11;
     private float radiusExponent;
@@ -22,11 +23,17 @@ public class PlanetManager : MonoBehaviour
 
         planetCount = planetObjects.Count;
 
+        //adding the sun separately
+        planets.Add(sun.GetComponent<Planet>());
+        planetObjects.Add(Instantiate(sun, new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity));
+        planets[0] = planetObjects[^1].GetComponent<Planet>();
+        SceneDefinition.instance.SetSun(planetObjects[0].transform);
+
         for (int i = 0; i < planetCount; ++i)
         {
             planets.Add(planetObjects[i].GetComponent<Planet>());
             planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
-            planets[i] = planetObjects[i].GetComponent<Planet>();
+            planets[i + 1] = planetObjects[i].GetComponent<Planet>();
         }
 
     }
@@ -140,7 +147,7 @@ public class PlanetManager : MonoBehaviour
         return result;
     }
 
-    public float ToUA(double dist) // unité astronomique (distance)
+    public float ToUA(double dist) // unitï¿½ astronomique (distance)
     {
         return (float)(dist / 1.495978707e8 * 3f);
     }
@@ -165,7 +172,7 @@ public class PlanetManager : MonoBehaviour
         return (float)(vel / 1.0e3);
     }
 
-    public double ToKms(float vel) // kilomètre par seconde (vitesse)
+    public double ToKms(float vel) // kilomï¿½tre par seconde (vitesse)
     {
         return vel * 1.0e3;
     }

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8109321645372503676}
   - component: {fileID: 1093626269827889582}
   - component: {fileID: 533460423684032684}
+  - component: {fileID: 6869770171033727547}
   m_Layer: 0
   m_Name: Jupiter
   m_TagString: Selectable
@@ -133,6 +134,19 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 1.89819e+27
   _name: Jupiter
+--- !u!114 &6869770171033727547
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3408586175549139766}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fcd7f476c1792e448c155eb669ea346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effect: {fileID: 7729209831639521284}
 --- !u!1 &8233345867359929299
 GameObject:
   m_ObjectHideFlags: 0

@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 public class DistanceScaler : MonoBehaviour
 {
-    public CameraController controller;
+    private CameraController controller;
     private Transform camTransform; 
     public AtmosphereEffect effect;
     public DistanceScalerScriptableObject distanceScalerProfile;
@@ -20,6 +20,7 @@ public class DistanceScaler : MonoBehaviour
 
     void Start()
     {
+        controller = SceneDefinition.instance.camController;
         defaultScale = transform.localScale.x; //we assume the x/y/z scale is the same, aka spheres with a radius
         if(!controller)
         {

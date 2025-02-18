@@ -63,6 +63,7 @@ GameObject:
   - component: {fileID: 4872460694961452441}
   - component: {fileID: 4234181490025918809}
   - component: {fileID: 2315451262924626214}
+  - component: {fileID: 4007541998312723862}
   m_Layer: 0
   m_Name: Neptune
   m_TagString: Selectable
@@ -183,3 +184,16 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 1.02413e+26
   _name: Neptune
+--- !u!114 &4007541998312723862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3210443165507532614}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fcd7f476c1792e448c155eb669ea346, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  effect: {fileID: 2359768543614185514}

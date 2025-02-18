@@ -9,6 +9,10 @@ public class SendLightDir : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        if(!lightPos)
+        {
+            lightPos = SceneDefinition.instance.sun;
+        }
         mat = GetComponent<Renderer>().material;
     }
 
