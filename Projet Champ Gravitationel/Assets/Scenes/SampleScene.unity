@@ -378,7 +378,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 0}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -400,7 +399,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 0}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -512,6 +510,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2370010668121774332, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.000015258789
+      objectReference: {fileID: 0}
     - target: {fileID: 2620681659861338540, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
@@ -550,7 +553,7 @@ PrefabInstance:
     - target: {fileID: 3049301619772457125, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -0.0000076293945
+      value: -0.000015258789
       objectReference: {fileID: 0}
     - target: {fileID: 3049301619772457125, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -715,7 +718,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -338.89917
+      value: -150.00067
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1022,10 +1025,20 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8317940743440943060, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -0.000015258789
+      objectReference: {fileID: 0}
+    - target: {fileID: 9117163865574799457, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1.1520996
+      objectReference: {fileID: 0}
     - target: {fileID: 9117163865574799457, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0.8113098
+      value: -0.8112793
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1204,7 +1217,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 1709798232}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1309,7 +1321,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 0}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1362,6 +1373,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &852895873 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6225285614742190642, guid: eb5d6993e554e554d8c5af992004fd95,
+    type: 3}
+  m_PrefabInstance: {fileID: 75253753}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b014f079ce6f80479a95d5a9abb1ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &927249015 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7908410761909739903, guid: 7ba5f87c2c553854388f17c2ba20c81b,
@@ -1476,7 +1499,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 1358476202}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1636,7 +1658,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 1835154161}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1694,7 +1715,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 1928728391}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1796,7 +1816,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 1468633898}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1830,7 +1849,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf460f235fc6f914aaa32bb02db32081, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controller: {fileID: 2109544121}
   effect: {fileID: 1688960138}
   distanceScalerProfile: {fileID: 11400000, guid: d35a716b908f6b541960fbba464c576a,
     type: 2}
@@ -1914,6 +1932,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   planetDataCanvas: {fileID: 429713625}
+  planetTagUIScript: {fileID: 852895873}
 --- !u!4 &2109544122
 Transform:
   m_ObjectHideFlags: 0
@@ -2677,6 +2696,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -15
+      objectReference: {fileID: 0}
+    - target: {fileID: 8626032497681244861, guid: 715b8ed155c8f9a4abb34502b27d179c,
+        type: 3}
+      propertyPath: m_TagString
+      value: Untagged
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

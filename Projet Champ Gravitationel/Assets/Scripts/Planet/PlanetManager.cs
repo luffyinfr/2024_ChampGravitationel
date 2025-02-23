@@ -17,7 +17,7 @@ public class PlanetManager : MonoBehaviour
     public GameObject sun;
     public List<GameObject> planetObjects;
     private double gravitationalConstant = 6.6743e-11;
-    private float radiusExponent;
+    private static float radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
     private int planetCount = 0;
     //private bool play = false;
 
@@ -26,7 +26,6 @@ public class PlanetManager : MonoBehaviour
         //planetInfos = new List<List<PlanetInfo>>();
         planets = new List<Planet>();
         //planetObjects = new List<GameObject>();
-        radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
 
         //PlanetFirstInfo currentInfo;
         planetCount = planetObjects.Count;
@@ -174,49 +173,49 @@ public class PlanetManager : MonoBehaviour
         return result;
     }
 
-    public float ToUA(double dist) // unité astronomique (distance)
+    public static float ToUA(double dist) // unité astronomique (distance)
     {
         return (float)(dist / 1.495978707e8 * 3f);
     }
 
-    public double ToM(float dist) // metre (distance)
+    public static double ToM(float dist) // metre (distance)
     {
         return dist * 1.495978707e11;
     }
 
-    public float ToMA(double mass) // masse astronomique (masse)
+    public static float ToMA(double mass) // masse astronomique (masse)
     {
         return (float)(mass / 5.972e24);
     }
 
-    public double ToKg(float mass) // kilo gramme (masse)
+    public static double ToKg(float mass) // kilo gramme (masse)
     {
         return mass * 5.972e24;
     }
 
-    public float ToVA(double vel) // vitesse astronomique (vitesse)
+    public static float ToVA(double vel) // vitesse astronomique (vitesse)
     {
         return (float)(vel / 1.0e3);
     }
 
-    public double ToKms(float vel) // kilomètre par seconde (vitesse)
+    public static double ToKms(float vel) // kilomètre par seconde (vitesse)
     {
         return vel * 1.0e3;
     }
 
-    public float ToRA(float radius) // radius astronomique (radius)
+    public static float ToRA(float radius) // radius astronomique (radius)
     {
         double exponent = Mathf.Log10(10.0f) / Mathf.Log10(696342f / 6378.137f);
 
         return 100.0f * Mathf.Pow(radius / 6378.137f, radiusExponent);
     }
 
-    public float ToRad(float radius) // radius (radius)
+    public static float ToRad(float radius) // radius (radius)
     {
         return Mathf.Pow(radius, (float)(1.0 / radiusExponent));
     }
 
-    public UnityEngine.Vector3 ToVec3(float num)
+    public static UnityEngine.Vector3 ToVec3(float num)
     {
         UnityEngine.Vector3 result = new UnityEngine.Vector3(num, num, num);
         return result;

@@ -1,5 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,10 +13,26 @@ public class PlanetDataUI : MonoBehaviour
     [SerializeField] private GameObject planetDataCanvas = null;
     [SerializeField] private GameObject sandboxCanvas = null;
     [SerializeField] private GameObject cameraController = null;
+
+    [SerializeField] private TextMeshProUGUI nameTMP = null;
+    [SerializeField] private TextMeshProUGUI massTMP = null;
+    [SerializeField] private TextMeshProUGUI diameterTMP = null;
+    [SerializeField] private TextMeshProUGUI positionTMP = null;
+    [SerializeField] private TextMeshProUGUI directionTMP = null;
+    [SerializeField] private TextMeshProUGUI speedTMP = null;
+    [SerializeField] private TextMeshProUGUI accelerationTMP = null;
     #endregion
 
     #region Variables
     private GameObject crtPlanet = null;
+    private Planet planetScript = null;
+    private string nameTXT = "Name: ";
+    private string massTXT = "Mass: ";
+    private string diameterTXT = "Diameter: ";
+    private string positionTXT = "Position:\n";
+    private string directionTXT = "Direction:\n";
+    private string speedTXT = "Speed: ";
+    private string accelerationTXT = "Acceleration: ";
     #endregion
 
     #region Unity Functions
@@ -29,7 +49,32 @@ public class PlanetDataUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (!planetDataCanvas.activeSelf || !crtPlanet || !planetScript)
+            return;
+
+        // Name
+        nameTMP.text = nameTXT + planetScript._name;
+        // Mass
+        float mass = PlanetManager.ToMA(planetScript.mass);
+        massTMP.text = massTXT + mass.ToString() + " MA";
+        // Diameter
+        float diameter = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
+        diameterTMP.text = diameterTXT + diameter.ToString() + " UA";
+        // Position
+        positionTMP.text = positionTXT +       "  X: " + Math.Round(PlanetManager.ToUA(planetScript.posX), 2) + 
+                                          " UA\n  Y: " + Math.Round(PlanetManager.ToUA(planetScript.posY), 2) + 
+                                          " UA\n  Z: " + Math.Round(PlanetManager.ToUA(planetScript.posZ), 2) + " UA";
+        // Direction
+        Vector3 dir = new Vector3((float)planetScript.velX, (float)planetScript.velY, (float)planetScript.velZ);
+        Vector3 dirNormalized = dir.normalized;
+        directionTMP.text = directionTXT +     "  X: " + Math.Round(dirNormalized.x, 2) + 
+                                             "\n  Y: " + Math.Round(dirNormalized.y, 2) + 
+                                             "\n  Z: " + Math.Round(dirNormalized.z, 2);
+        // Speed
+        speedTMP.text = speedTXT + Math.Round(PlanetManager.ToVA(dir.magnitude), 2) + " UA/VA";
+        // Acceleration
+        Vector3 acceleration = new Vector3((float)planetScript.accelX, (float)planetScript.accelY, (float)planetScript.accelZ);
+        accelerationTMP.text = accelerationTXT + Math.Round(PlanetManager.ToVA(acceleration.magnitude), 2) + " UA/VA²";
     }
     #endregion
 
@@ -37,12 +82,15 @@ public class PlanetDataUI : MonoBehaviour
     public void ShowPlanetData(GameObject _planet)
     {
         crtPlanet = _planet;
+        planetScript = crtPlanet.GetComponent<Planet>();
         planetDataCanvas.SetActive(true);
         sandboxCanvas.SetActive(false);
     }
 
     public void QuitPlanetTargeting()
     {
+        if (!cameraController)
+            return;
         cameraController.GetComponent<CameraController>().QuitPlanetTargeting();
     }
 
@@ -51,6 +99,7 @@ public class PlanetDataUI : MonoBehaviour
         planetDataCanvas.SetActive(false);
         sandboxCanvas.SetActive(true);
         crtPlanet = null;
+        planetScript = null;
     }
     #endregion
 }

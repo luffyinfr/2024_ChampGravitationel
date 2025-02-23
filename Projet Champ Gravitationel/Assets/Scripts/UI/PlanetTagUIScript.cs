@@ -74,5 +74,20 @@ public class PlanetTagUIScript : MonoBehaviour
             btnList[i].GetComponent<RectTransform>().anchoredPosition3D = screenPosition;
         }
     }
+
+    public void ShowAllButtons()
+    {
+        for (int i = 0; i < btnList.Count; ++i)
+            btnList[i].SetActive(true);
+    }
+
+    public void HideButton(GameObject _planet)
+    {
+        for (int i = 0; i < btnList.Count; ++i)
+        {
+            if (tagedPlanetList[i] == _planet)
+                btnList[i].SetActive(false);
+        }
+    }
     #endregion
 }

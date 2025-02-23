@@ -68,6 +68,7 @@ public class CameraController : MonoBehaviour
     public UnityEvent stopScaling;
 
     public GameObject planetDataCanvas = null;
+    public PlanetTagUIScript planetTagUIScript = null;
 
     // Start is called before the first frame update
     void Start()
@@ -251,6 +252,8 @@ public class CameraController : MonoBehaviour
         PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
         if (planetDataScript != null)
             planetDataScript.ShowPlanetData(_planet.gameObject);
+        if (planetTagUIScript)
+            planetTagUIScript.HideButton(_planet);
     }
 
     public void OnRightMouse(InputAction.CallbackContext context)
@@ -341,6 +344,8 @@ public class CameraController : MonoBehaviour
             PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
             if (planetDataScript != null)
                 planetDataScript.HidePlanetData();
+            if (planetTagUIScript)
+                planetTagUIScript.ShowAllButtons();
             targetObject = null;
         }
         else
