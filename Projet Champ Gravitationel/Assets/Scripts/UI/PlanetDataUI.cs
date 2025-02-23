@@ -29,7 +29,7 @@ public class PlanetDataUI : MonoBehaviour
     private string nameTXT = "Name: ";
     private string massTXT = "Mass: ";
     private string diameterTXT = "Diameter: ";
-    private string positionTXT = "Position:\n";
+    private string positionTXT = "Position (in UA):\n";
     private string directionTXT = "Direction:\n";
     private string speedTXT = "Speed: ";
     private string accelerationTXT = "Acceleration: ";
@@ -61,9 +61,9 @@ public class PlanetDataUI : MonoBehaviour
         float diameter = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
         diameterTMP.text = diameterTXT + diameter.ToString() + " UA";
         // Position
-        positionTMP.text = positionTXT +       "  X: " + Math.Round(PlanetManager.ToUA(planetScript.posX), 2) + 
-                                          " UA\n  Y: " + Math.Round(PlanetManager.ToUA(planetScript.posY), 2) + 
-                                          " UA\n  Z: " + Math.Round(PlanetManager.ToUA(planetScript.posZ), 2) + " UA";
+        positionTMP.text = positionTXT +        "  X: " + Math.Round(PlanetManager.ToUA(planetScript.posX), 2) + 
+                                                "\n  Y: " + Math.Round(PlanetManager.ToUA(planetScript.posY), 2) + 
+                                                "\n  Z: " + Math.Round(PlanetManager.ToUA(planetScript.posZ), 2);
         // Direction
         Vector3 dir = new Vector3((float)planetScript.velX, (float)planetScript.velY, (float)planetScript.velZ);
         Vector3 dirNormalized = dir.normalized;
