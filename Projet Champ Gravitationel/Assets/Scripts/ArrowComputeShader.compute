@@ -40,14 +40,18 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     float resultX = 0.0;
     float resultY = 0.0;
     float resultZ = 0.0;
+    
+    //dont ask me why but the planets positions are wrong unless i multiply it by this aribtrary number
+    float arbitraryMultiplier = 9.0;
+    
     if(planetToFocus == -1)
     {
         for(int i = 1   ; i < 10; i++)
         {
             mass = planetMass[i];
-            distVecX = planetPos[i].x - currentPosX;
-            distVecY = planetPos[i].y - currentPosY;
-            distVecZ = planetPos[i].z - currentPosZ;
+            distVecX = planetPos[i].x * arbitraryMultiplier - currentPosX;
+            distVecY = planetPos[i].y * arbitraryMultiplier - currentPosY;
+            distVecZ = planetPos[i].z * arbitraryMultiplier - currentPosZ;
 
             norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
             norm3 = norm * sqrt(norm);

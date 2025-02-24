@@ -84,7 +84,7 @@ public class ArrowRenderer : MonoBehaviour
         positionBuffer.SetData(positions);
 
         computeShader.SetBuffer(0, "arrowPositions", positionBuffer);
-        computeShader.SetInt("planetToFocus", 3);
+        computeShader.SetInt("planetToFocus", -1);
     }
 
     void Update()
@@ -97,9 +97,9 @@ public class ArrowRenderer : MonoBehaviour
 
         // Use DrawProcedural to render arrows
         arrowMaterial.SetBuffer("positionBuffer", positionBuffer);
-        Vector4[] debug = new Vector4[arrowCount * 2];
-        positionBuffer.GetData(debug);
-        Graphics.DrawProcedural(arrowMaterial, new Bounds(Vector3.zero, Vector3.one * gridSize/2), MeshTopology.Lines, arrowCount);
+        //Vector4[] debug = new Vector4[arrowCount * 2];
+        //positionBuffer.GetData(debug);
+        Graphics.DrawProcedural(arrowMaterial, new Bounds(Vector3.zero, Vector3.one * gridSize/2), MeshTopology.Lines, (int)(arrowCount*1.9f));
     }
 
 

@@ -897,7 +897,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -351.0042
+      value: -338.89896
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1415,8 +1415,8 @@ MonoBehaviour:
   computeShader: {fileID: 7200000, guid: eb8d1c2d8c94e0d4ca81e818be097fdd, type: 3}
   arrowMaterial: {fileID: 2100000, guid: 6de7b4b364aea6c4e95fd5216c4dd384, type: 2}
   arrowCount: 0
-  gridSize: 10000
-  gridDensity: 250
+  gridSize: 100000
+  gridDensity: 4000
 --- !u!1001 &2036317201
 PrefabInstance:
   m_ObjectHideFlags: 0
