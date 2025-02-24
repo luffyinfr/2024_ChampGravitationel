@@ -2,12 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Numerics;
+using Unity.Mathematics;
 using UnityEngine;
 
 
 public class PlanetManager : MonoBehaviour
 {
-    public double step = 3600.0;
+    public double minStep = 3600.0;
+    public double maxStep = 4000.0;
+    private double crtStep = 3600.0;
+    private bool bIsInPause = false;
 
     private List<Planet> planets;
     public GameObject sun;
@@ -18,6 +22,8 @@ public class PlanetManager : MonoBehaviour
 
     private void Awake()
     {
+        crtStep = minStep;
+
         planets = new List<Planet>();
         radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
 
@@ -54,6 +60,9 @@ public class PlanetManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (bIsInPause)
+            return;
+
         List<PlanetInfo> newInfo = new List<PlanetInfo>(new PlanetInfo[planetCount]);
         UnityEngine.Vector3 newPos = new UnityEngine.Vector3();
         int id = 0;
@@ -61,7 +70,7 @@ public class PlanetManager : MonoBehaviour
         for (; id < planetCount; ++id)
         {
             newInfo[id] = planets[id].GetInfo();
-            newInfo[id] = GetNextPos(id, step, newInfo[id]);
+            newInfo[id] = GetNextPos(id, crtStep, newInfo[id]);
 
             newPos = new UnityEngine.Vector3(ToUA(newInfo[id].posX), ToUA(newInfo[id].posY), ToUA(newInfo[id].posZ));
             planetObjects[id].transform.position = newPos;
@@ -72,25 +81,25 @@ public class PlanetManager : MonoBehaviour
 
         for (; id < planetCount; ++id)
         {
-            newInfo[id] = GetNextAccel(id, step, newInfo[id]);
-            newInfo[id] = GetNextVel(id, step, newInfo[id]);
+            newInfo[id] = GetNextAccel(id, crtStep, newInfo[id]);
+            newInfo[id] = GetNextVel(id, crtStep, newInfo[id]);
 
             planets[id].SetInfo(newInfo[id]);
         }
     }
 
-    private PlanetInfo GetNextPos(int planetIndex, double step, PlanetInfo info)
+    private PlanetInfo GetNextPos(int planetIndex, double crtStep, PlanetInfo info)
     {
-        double delta2half = step * step * 0.5f;
+        double delta2half = crtStep * crtStep * 0.5f;
 
-        info.posX += info.velX * step + info.accelX * delta2half;
-        info.posY += info.velY * step + info.accelY * delta2half;
-        info.posZ += info.velZ * step + info.accelZ * delta2half;
+        info.posX += info.velX * crtStep + info.accelX * delta2half;
+        info.posY += info.velY * crtStep + info.accelY * delta2half;
+        info.posZ += info.velZ * crtStep + info.accelZ * delta2half;
 
         return info;
     }
 
-    private PlanetInfo GetNextAccel(int planetIndex, double step, PlanetInfo info)
+    private PlanetInfo GetNextAccel(int planetIndex, double crtStep, PlanetInfo info)
     {
         Vector3Do newAccel = CalculateAcceleration(planetIndex);
 
@@ -101,9 +110,9 @@ public class PlanetManager : MonoBehaviour
         return info;
     }
 
-    private PlanetInfo GetNextVel(int planetIndex, double step, PlanetInfo info)
+    private PlanetInfo GetNextVel(int planetIndex, double crtStep, PlanetInfo info)
     {
-        double deltahalf = step * 0.5f;
+        double deltahalf = crtStep * 0.5f;
 
         info.velX += (info.oldAccelX + info.accelX) * deltahalf;
         info.velY += (info.oldAccelY + info.accelY) * deltahalf;
@@ -193,5 +202,15 @@ public class PlanetManager : MonoBehaviour
     {
         UnityEngine.Vector3 result = new UnityEngine.Vector3(num, num, num);
         return result;
+    }
+
+    public void OnCrtStepValueChange(float _value)
+    {
+        crtStep = math.lerp(minStep, maxStep, (double)_value);
+    }
+
+    public void OnPauseChanged(bool _isPaused)
+    {
+        bIsInPause = _isPaused;
     }
 }
