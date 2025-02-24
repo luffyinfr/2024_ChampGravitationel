@@ -16,11 +16,13 @@ public class PlanetDataUI : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI nameTMP = null;
     [SerializeField] private TextMeshProUGUI massTMP = null;
-    [SerializeField] private TextMeshProUGUI diameterTMP = null;
+    [SerializeField] private TextMeshProUGUI radiusTMP = null;
     [SerializeField] private TextMeshProUGUI positionTMP = null;
     [SerializeField] private TextMeshProUGUI directionTMP = null;
     [SerializeField] private TextMeshProUGUI speedTMP = null;
     [SerializeField] private TextMeshProUGUI accelerationTMP = null;
+
+    [SerializeField] private CreatePlanetUI createPlanetUIScript = null;
     #endregion
 
     #region Variables
@@ -28,7 +30,7 @@ public class PlanetDataUI : MonoBehaviour
     private Planet planetScript = null;
     private string nameTXT = "Name: ";
     private string massTXT = "Mass: ";
-    private string diameterTXT = "Diameter: ";
+    private string radiusTXT = "Radius: ";
     private string positionTXT = "Position (in UA):\n";
     private string directionTXT = "Direction:\n";
     private string speedTXT = "Speed: ";
@@ -47,7 +49,7 @@ public class PlanetDataUI : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         if (!planetDataCanvas.activeSelf || !crtPlanet || !planetScript)
             return;
@@ -57,9 +59,9 @@ public class PlanetDataUI : MonoBehaviour
         // Mass
         float mass = PlanetManager.ToMA(planetScript.mass);
         massTMP.text = massTXT + mass.ToString() + " MA";
-        // Diameter
-        float diameter = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
-        diameterTMP.text = diameterTXT + diameter.ToString() + " UA";
+        // Radius
+        float radius = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
+        radiusTMP.text = radiusTXT + radius.ToString() + " UA";
         // Position
         positionTMP.text = positionTXT +        "  X: " + Math.Round(PlanetManager.ToUA(planetScript.posX), 2) + 
                                                 "\n  Y: " + Math.Round(PlanetManager.ToUA(planetScript.posY), 2) + 
@@ -100,6 +102,15 @@ public class PlanetDataUI : MonoBehaviour
         sandboxCanvas.SetActive(true);
         crtPlanet = null;
         planetScript = null;
+    }
+
+    public void CopyPlanetValues()
+    {
+        if (!planetScript)
+            return;
+        Vector3 dir = new Vector3((float)planetScript.velX, (float)planetScript.velY, (float)planetScript.velZ);
+        Vector3 dirNormalized = dir.normalized;
+        createPlanetUIScript.CopyPlanetValues(planetScript._name, planetScript.mass, planetScript.posX, planetScript.posZ, dir.x, dir.z, dir.magnitude, planetScript.firstInfo.radius);
     }
     #endregion
 }

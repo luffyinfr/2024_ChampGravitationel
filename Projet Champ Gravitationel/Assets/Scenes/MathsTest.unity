@@ -131,6 +131,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1668556949}
     m_Modifications:
+    - target: {fileID: 1219104483421802540, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 2044737050424843882, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
         type: 3}
       propertyPath: m_fontSize
@@ -616,6 +621,11 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1615098776306059267, guid: d3dfac2ef1455f34a8474449a6265069,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.5000124
+      objectReference: {fileID: 0}
     - target: {fileID: 3979332515782816664, guid: d3dfac2ef1455f34a8474449a6265069,
         type: 3}
       propertyPath: m_LocalPosition.x
@@ -760,6 +770,11 @@ PrefabInstance:
       propertyPath: cameraController
       value: 
       objectReference: {fileID: 2109544118}
+    - target: {fileID: 2048003461221700621, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: createPlanetUIScript
+      value: 
+      objectReference: {fileID: 139927936}
     - target: {fileID: 2260829707989836732, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -790,6 +805,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2370010668121774332, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.05480957
+      objectReference: {fileID: 0}
     - target: {fileID: 2620681659861338540, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -799,6 +819,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: QuitPlanetTargeting
+      objectReference: {fileID: 0}
+    - target: {fileID: 2800556101787598865, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2902984150169939981, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -909,11 +934,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1838045855}
     - target: {fileID: 4602536817765127702, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: 
+      value: CopyPlanetValues
       objectReference: {fileID: 0}
     - target: {fileID: 4740070650117717291, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1008,7 +1033,7 @@ PrefabInstance:
     - target: {fileID: 6111314838972153015, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -150.00006
+      value: -149.99998
       objectReference: {fileID: 0}
     - target: {fileID: 6527926110198860917, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
@@ -1275,6 +1300,16 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7445890548614579224, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_VertexColorAlwaysGammaSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7445890548614579224, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 8163012282571893081, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_Size
@@ -1314,6 +1349,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8317940743440943060, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.05480957
       objectReference: {fileID: 0}
     - target: {fileID: 9117163865574799457, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}

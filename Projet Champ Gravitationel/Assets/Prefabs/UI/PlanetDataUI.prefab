@@ -748,7 +748,7 @@ GameObject:
   - component: {fileID: 99643976899292516}
   - component: {fileID: 7914703047588197333}
   m_Layer: 5
-  m_Name: DiameterTxt
+  m_Name: RadiusTxt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -801,9 +801,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Diameter: 0
-
-'
+  m_text: 'Radius: 0'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1455,7 +1453,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 6527926110198860917}
   m_Direction: 2
   m_Value: 0.9999999
-  m_Size: 0.77064365
+  m_Size: 0.635705
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1580,11 +1578,12 @@ MonoBehaviour:
   cameraController: {fileID: 0}
   nameTMP: {fileID: 2289669784144273913}
   massTMP: {fileID: 2078236949875379607}
-  diameterTMP: {fileID: 7914703047588197333}
+  radiusTMP: {fileID: 7914703047588197333}
   positionTMP: {fileID: 7262549275674960404}
   directionTMP: {fileID: 7977239302600009992}
   speedTMP: {fileID: 1446344374259232132}
   accelerationTMP: {fileID: 4809568390621864466}
+  createPlanetUIScript: {fileID: 0}
 --- !u!1 &4417423500782824140
 GameObject:
   m_ObjectHideFlags: 0
