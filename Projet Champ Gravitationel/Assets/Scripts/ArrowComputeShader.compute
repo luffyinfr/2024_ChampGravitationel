@@ -9,6 +9,8 @@ RWStructuredBuffer<float4> planetPos;
 RWStructuredBuffer<float> planetMass;
 float gravitationalConstant;
 
+float arrowLenght;
+
 float ToM(float dist)
 {
     return dist * 1.495978707e8 * 3;
@@ -17,6 +19,18 @@ float ToM(float dist)
 float ToUA(float dist)
 {
     return dist / 1.495978707e8 * 3;
+}
+
+float4 ToUA(float4 dist)
+{
+    return float4(ToUA(dist.x), ToUA(dist.y), ToUA(dist.z), 0);
+
+}
+
+float GetDist(float4 a, float4 b)
+{
+    float4 dist = b - a;
+    return sqrt(dist.x * dist.x + dist.y * dist.y + dist.z * dist.z);
 }
 
 // Thread Dispatch Size
@@ -63,13 +77,18 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     }
     else
     {
-        if(planetToFocus>=planetCount)
-            planetToFocus = planetCount - 1;
+        //if(planetToFocus>=planetCount)
+            //planetToFocus = planetCount - 1;
         
+        if (GetDist(arrowPositions[id.x * 2], ToUA(planetPos[planetToFocus])) > 1000) //dont draw the arrow if its too far
+        {
+            arrowPositions[id.x * 2 + 1] = arrowPositions[id.x * 2];
+            return;
+        }
         mass = planetMass[planetToFocus];
-        distVecX = planetPos[planetToFocus].x - currentPosX;
-        distVecY = planetPos[planetToFocus].y - currentPosY;
-        distVecZ = planetPos[planetToFocus].z - currentPosZ;
+        distVecX = planetPos[planetToFocus].x * arbitraryMultiplier - currentPosX;
+        distVecY = planetPos[planetToFocus].y * arbitraryMultiplier - currentPosY;
+        distVecZ = planetPos[planetToFocus].z * arbitraryMultiplier - currentPosZ;
 
         norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
         norm3 = norm * sqrt(norm);
@@ -78,8 +97,7 @@ void CSMain(uint3 id : SV_DispatchThreadID)
         resultY += gravitationalConstant * mass * distVecY / norm3;
         resultZ += gravitationalConstant * mass * distVecZ / norm3;
     }
-    float3 result = normalize(float3(ToUA(resultX), ToUA(resultY), ToUA(resultZ)))*20;
+    float3 result = normalize(float3(ToUA(resultX), ToUA(resultY), ToUA(resultZ))) * 35;
     arrowPositions[id.x * 2 + 1] = float4(arrowPositions[id.x * 2].x, arrowPositions[id.x * 2].y, arrowPositions[id.x * 2].z, 0) + float4(result,0);
-    //arrowPositions[id.x * 2 + 1] = float4(arrowPositions[id.x * 2].x, arrowPositions[id.x * 2].y, arrowPositions[id.x * 2].z, 0) + float4(0, 1, 0, 0);
 }
 
