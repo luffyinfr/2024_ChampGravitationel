@@ -1,12 +1,15 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.UIElements;
 
 public class CreatePlanetUI : MonoBehaviour
 {
     #region Serializable Variables
     [SerializeField] private GameObject createNewPlanetCanvas = null;
+    [SerializeField] private PlanetManager planetManager = null;
+    [SerializeField] private PlanetTagUIScript planetTagUIScript = null;
+    [SerializeField] private List<GameObject> planetPrefabs;
     [SerializeField] private TMP_InputField nameIF = null;
     [SerializeField] private TMP_InputField massIF = null;
     [SerializeField] private TMP_InputField posXIF = null;
@@ -15,6 +18,7 @@ public class CreatePlanetUI : MonoBehaviour
     [SerializeField] private TMP_InputField dirXIF = null;
     [SerializeField] private TMP_InputField dirZIF = null;
     [SerializeField] private TMP_InputField radiusIF = null;
+    [SerializeField] private Dropdown textureDD = null;
     #endregion
 
     #region Variables
@@ -27,17 +31,24 @@ public class CreatePlanetUI : MonoBehaviour
     private float planetSpeed = 0f;
     private float planetAcceleration = 0f;
     private float planetRadius = 0f;
+    private Vector3 planetScenePos = Vector3.zero;
+    private int planetTexture = 0;
     #endregion
 
     #region Unity Functions
     private void Awake()
     {
+        // Set DropDown options with all scenes names in build and get the current scene index
+        for (int i = 0; i < planetPrefabs.Count; i++)
+            textureDD.options.Add(new Dropdown.OptionData(planetPrefabs[i].name));
+
         createNewPlanetCanvas.SetActive(false);
     }
+
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
@@ -61,9 +72,10 @@ public class CreatePlanetUI : MonoBehaviour
     public void ApplyPlanetDetails()
     {
         createNewPlanetCanvas.SetActive(false);
+        CreatePlanet();
     }
 
-    public void CopyPlanetValues(string _planetName, double _planetMass, double _planetPosX, double _planetPosZ, float _planetDirX, float _planetDirZ, float _planetSpeed, float _planetRadius)
+    public void CopyPlanetValues(string _planetName, double _planetMass, double _planetPosX, double _planetPosZ, float _planetDirX, float _planetDirZ, float _planetSpeed, float _planetRadius, Vector3 _scenePos)
     {
         // Name
         planetName = _planetName;
@@ -87,6 +99,8 @@ public class CreatePlanetUI : MonoBehaviour
         // Radius
         planetRadius = _planetRadius;
         radiusIF.text = planetRadius.ToString();
+        // Scene Position
+        planetScenePos = _scenePos;
     }
 
     public void OnNameChange(string _name)
@@ -127,6 +141,33 @@ public class CreatePlanetUI : MonoBehaviour
     public void OnRadiusChange(string _radius)
     {
         planetRadius = float.Parse(_radius);
+    }
+    public void OnTextureChange(int _texture)
+    {
+        planetTexture = _texture;
+    }
+
+    public void CreatePlanet()
+    {
+        if (!planetManager || planetPrefabs.Count == 0)
+            return;
+
+        planetManager.CreateNewPlanet(planetPrefabs[planetTexture], GetCreatePlanetInfo());
+    }
+
+    public CreatePlanetInfo GetCreatePlanetInfo()
+    {
+        CreatePlanetInfo pi = new CreatePlanetInfo();
+        pi.name = planetName;
+        pi.posX = planetPosX;
+        pi.posZ = planetPosZ;
+        pi.dirX = planetDirX;
+        pi.dirZ = planetDirZ;
+        pi.mass = planetMass;
+        pi.speed = planetSpeed;
+        pi.radius = planetRadius;
+        pi.scenePos = planetScenePos;
+        return pi;
     }
     #endregion
 }

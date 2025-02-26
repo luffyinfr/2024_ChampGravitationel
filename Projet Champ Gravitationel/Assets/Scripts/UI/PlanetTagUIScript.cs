@@ -66,9 +66,9 @@ public class PlanetTagUIScript : MonoBehaviour
             if (screenPosition.z < 0f)
             {
                 if (screenPosition.x < canvasSize.x / 2f)
-                    screenPosition.x = 0f + btnHalfSize.x;
-                else
                     screenPosition.x = canvasSize.x - btnHalfSize.x;
+                else
+                    screenPosition.x = 0f + btnHalfSize.x;
             }
             screenPosition.z = 0;
             btnList[i].GetComponent<RectTransform>().anchoredPosition3D = screenPosition;
@@ -88,6 +88,30 @@ public class PlanetTagUIScript : MonoBehaviour
             if (tagedPlanetList[i] == _planet)
                 btnList[i].SetActive(false);
         }
+    }
+
+    public void CreateNewTag(GameObject _planet)
+    {
+        tagedPlanetList.Add(_planet);
+        // Instantiate Button
+        GameObject btn = Instantiate(tagPrefabs);
+        // Setup Button Transform
+        btn.transform.SetParent(tagCanvas.transform);
+        btn.transform.localScale = Vector3.one;
+        btn.transform.localRotation = Quaternion.Euler(Vector3.zero);
+        // Setup Button Text
+        Planet planetScript = _planet.GetComponent<Planet>();
+        string text = "De";
+        if (planetScript)
+            text = planetScript._name[0].ToString() + planetScript._name[1].ToString();
+        TextMeshProUGUI textComponent = btn.GetComponentInChildren<TextMeshProUGUI>();
+        if (textComponent)
+            textComponent.SetText(text);
+        // Setup Button Script
+        TagBtnUIScript btnScript = btn.GetComponent<TagBtnUIScript>();
+        if (btnScript)
+            btnScript.Setup(cameraCtrl, _planet);
+        btnList.Add(btn);
     }
     #endregion
 }

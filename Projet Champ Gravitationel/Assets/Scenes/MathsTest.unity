@@ -151,6 +151,16 @@ PrefabInstance:
       propertyPath: m_fontSize
       value: 28.8
       objectReference: {fileID: 0}
+    - target: {fileID: 5807531685222225718, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: planetManager
+      value: 
+      objectReference: {fileID: 1916011946}
+    - target: {fileID: 5807531685222225718, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: planetTagUIScript
+      value: 
+      objectReference: {fileID: 1076843184}
     - target: {fileID: 5945881370899550526, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
         type: 3}
       propertyPath: m_fontSize

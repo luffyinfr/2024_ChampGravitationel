@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Numerics;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -19,6 +17,7 @@ public class PlanetManager : MonoBehaviour
     private double gravitationalConstant = 6.6743e-11;
     private static float radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
     private int planetCount = 0;
+    [SerializeField] private PlanetTagUIScript planetTagUIScript = null;
 
     private void Awake()
     {
@@ -156,6 +155,7 @@ public class PlanetManager : MonoBehaviour
         return result;
     }
 
+    #region Convert Functions
     public static float ToUA(double dist) // unit� astronomique (distance)
     {
         return (float)(dist / 1.495978707e8 * 3f);
@@ -203,6 +203,7 @@ public class PlanetManager : MonoBehaviour
         UnityEngine.Vector3 result = new UnityEngine.Vector3(num, num, num);
         return result;
     }
+    #endregion
 
     public void OnCrtStepValueChange(float _value)
     {
@@ -212,5 +213,16 @@ public class PlanetManager : MonoBehaviour
     public void OnPauseChanged(bool _isPaused)
     {
         bIsInPause = _isPaused;
+    }
+
+    public void CreateNewPlanet(GameObject _planet, CreatePlanetInfo _planetInfo)
+    {
+        GameObject newPlanet = Instantiate(_planet, _planetInfo.scenePos, Quaternion.identity);
+        planetObjects.Add(newPlanet);
+        Planet newPlanetScript = newPlanet.GetComponent<Planet>();
+        newPlanetScript.SetPlanetInfo(_planetInfo);
+        planets.Add(newPlanetScript);
+        planetTagUIScript.CreateNewTag(newPlanet);
+        ++planetCount;
     }
 }

@@ -20,3 +20,10 @@ public struct PlanetInfo
 {
     public double posX, posY, posZ, velX, velY, velZ, accelX, accelY, accelZ, oldAccelX, oldAccelY, oldAccelZ;
 }
+
+public struct CreatePlanetInfo
+{
+    public string name;
+    public double posX, posZ, dirX, dirZ, mass, speed, radius;
+    public Vector3 scenePos;
+}

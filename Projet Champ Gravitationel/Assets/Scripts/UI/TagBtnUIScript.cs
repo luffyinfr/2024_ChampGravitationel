@@ -45,7 +45,6 @@ public class TagBtnUIScript : MonoBehaviour
 
     public void TPToPlanet()
     {
-        Debug.Log("TP to Planet: " + planet.name);
         gameObject.SetActive(false);
         if (camCtrl && planet)
             camCtrl.TargetPlanet(planet);

@@ -18,13 +18,13 @@ public class Planet : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     private void FixedUpdate()
@@ -82,5 +82,18 @@ public class Planet : MonoBehaviour
         info.oldAccelX = oldAccelX; info.oldAccelY = oldAccelY; info.oldAccelZ = oldAccelZ;
 
         return info;
+    }
+
+    public void SetPlanetInfo(CreatePlanetInfo _cpi)
+    {
+        _name = _cpi.name;
+        mass = _cpi.mass;
+        posX = _cpi.posX;
+        posY = 0f;
+        posZ = _cpi.posZ;
+        velX = _cpi.dirX * _cpi.speed;
+        velY = 0f;
+        velZ = _cpi.dirZ * _cpi.speed;
+        firstInfo.radius = (float)_cpi.radius;
     }
 }
