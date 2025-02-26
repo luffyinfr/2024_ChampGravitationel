@@ -24,18 +24,19 @@ public class PlanetManager : MonoBehaviour
         planetCount = planetObjects.Count;
 
         //adding the sun separately
-        planets.Add(sun.GetComponent<Planet>());
-        planetObjects.Add(Instantiate(sun, new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity));
-        planets[0] = planetObjects[^1].GetComponent<Planet>();
-        SceneDefinition.instance.SetSun(planetObjects[0].transform);
+        Planet sunScript = sun.GetComponent<Planet>();
+        planetObjects.Add(Instantiate(sun, new UnityEngine.Vector3(ToUA(sunScript.posX), ToUA(sunScript.posY), ToUA(sunScript.posZ)), UnityEngine.Quaternion.identity));
+        SceneDefinition.instance.SetSun(planetObjects[^1].transform);
 
         for (int i = 0; i < planetCount; ++i)
         {
             planets.Add(planetObjects[i].GetComponent<Planet>());
             planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
-            planets[i + 1] = planetObjects[i].GetComponent<Planet>();
+            planets[i] = planetObjects[i].GetComponent<Planet>();
         }
 
+        planets.Add(planetObjects[planetCount].GetComponent<Planet>());
+        ++planetCount;
     }
 
     // Start is called before the first frame update
