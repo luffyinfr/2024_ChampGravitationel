@@ -283,6 +283,27 @@ public class PlanetManager : MonoBehaviour
         return result;
     }
 
+    public UnityEngine.Vector3 GetPlanetSize(int id) 
+    {
+        if(id < planetCount)
+        {
+            return planetObjects[id].transform.localScale;
+        }
+        Debug.LogError("Planet id out of range");
+        return UnityEngine.Vector3.one;
+    }
+
+    //returns the global position of one planet
+    public UnityEngine.Vector3 GetPlanetPos(int id)
+    {
+        if (id < planetCount)
+        {
+            return planetObjects[id].transform.position;
+        }
+        Debug.LogError("Planet id out of range");
+        return UnityEngine.Vector3.zero;
+    }
+
     public float[] GetPlanetMass()
     {
         float[] result = new float[planetCount];
@@ -294,6 +315,8 @@ public class PlanetManager : MonoBehaviour
         }
         return result;
     }
+
+
 
     //Reel a Unity
     public float ToUA(double dist) // unité astronomique (distance)

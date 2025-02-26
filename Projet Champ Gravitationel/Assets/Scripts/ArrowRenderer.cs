@@ -8,13 +8,15 @@ public class ArrowRenderer : MonoBehaviour
 {
     public ComputeShader computeShader;
     public Material arrowMaterial;
-    public int arrowCount;
+    private int arrowCount;
     public float arrowLenght = 20f;
+
+    public PlanetManager planetManager;
 
     private int planetCount;
 
     private ComputeBuffer verticeBuffer, planetBuffer, planetMassBuffer;
-    private Vector4[] positions;
+    [HideInInspector] private Vector4[] positions;
 
     public int targettedPlanet = -1;
 
@@ -32,11 +34,17 @@ public class ArrowRenderer : MonoBehaviour
             CalculateArrowPositions();
         }
     }
-
     private Vector3 currentGridSize;
+
+    //grid size for the planet we're focusing
+    private Vector3 planetFocusGridSize;
+    public float planetFocusGridSizeMult = 1f;
+
 
     public float spacing = 10f;
     private float currentSpacing;
+    public float planetFocusSpacing = 10f;
+    private float currentPlanetFocusSpacing;//TODO
     [SerializeField] private int gridDensity = 1000;
     public int GridDensity
     {
@@ -55,6 +63,10 @@ public class ArrowRenderer : MonoBehaviour
     {
         currentGridSize = gridSize;
         currentSpacing = spacing;
+        if(!planetManager)
+        {
+            planetManager = FindObjectOfType<PlanetManager>();
+        }
         // Initialize Arrow Data
         CalculateArrowPositions();
         StartCoroutine("UpdateCoRountine");
@@ -63,14 +75,93 @@ public class ArrowRenderer : MonoBehaviour
     //recalculates the position of each arrow if the grid has been resized or the density changed
     void CalculateArrowPositions()
     {
+        if (targettedPlanet == -1)
+            CalculateArrowPositionUnfocused(); //not targetting planet
+        else
+            CalculateArrowPositionFocused(); //targetting planet
+    }
+
+    void CalculateArrowPositionFocused()
+    {
+        planetFocusGridSize = calculateFocusedPlanetGridSize();
+        float actualSpacing = planetFocusSpacing;
+
+        if (actualSpacing < 1)
+            actualSpacing = 1;
+
+
+        Vector3 planetPos = planetManager.GetPlanetPos(targettedPlanet); 
+
+        int xPosCount = Mathf.CeilToInt(planetFocusGridSize.x / actualSpacing)+1;
+        int yPosCount = Mathf.CeilToInt(planetFocusGridSize.y / actualSpacing)+1;
+        int zPosCount = Mathf.CeilToInt(planetFocusGridSize.z / actualSpacing)+1;
+
+        while (xPosCount * yPosCount * xPosCount > 1000000) //limit to 1 000 000 arrows for focused
+        {
+            actualSpacing *= 1.1f;
+            xPosCount = Mathf.CeilToInt(planetFocusGridSize.x / actualSpacing);
+            yPosCount = Mathf.CeilToInt(planetFocusGridSize.y / actualSpacing);
+            zPosCount = Mathf.CeilToInt(planetFocusGridSize.z / actualSpacing);
+        }
+
+        arrowCount = xPosCount * yPosCount * zPosCount;
+        if (arrowCount <= 0)
+            arrowCount = -arrowCount;
+
+        positions = new Vector4[arrowCount * 2];
+
+        Vector3 cornerPos = new Vector3(planetPos.x - planetFocusGridSize.x / 2, planetPos.y - planetFocusGridSize.y / 2, planetPos.z - planetFocusGridSize.z / 2); //side of grid
+        int id = 0;
+        for (int x = 0; x < xPosCount; x++)
+        {
+            float xPos;
+            if (xPosCount == 1) //center the xPos if the step size is 1
+                xPos = planetPos.x;
+            else
+                xPos = cornerPos.x + x * actualSpacing; //to not recalculate it hundreds of times
+            for (int y = 0; y < yPosCount; y++)
+            {
+                float yPos;
+                if (yPosCount == 1) //center the xPos if the step size is 1
+                    yPos = planetPos.x;
+                else
+                    yPos = cornerPos.y + y * actualSpacing;
+
+                for (int z = 0; z < zPosCount; z++)
+                {
+                    if (zPosCount == 1)
+                        positions[id * 2] = new Vector4(xPos, yPos, planetPos.z);
+                    else
+                        positions[id * 2] = new Vector4(xPos, yPos, cornerPos.z + z * actualSpacing);
+                    id += 1;
+                }
+            }
+        }
+
+        //release old buffers
+        if (verticeBuffer != null)
+            verticeBuffer.Release();
+
+        //we have to recreate the buffer to change its size
+        verticeBuffer = new ComputeBuffer(arrowCount * 2, sizeof(float) * 4);
+
+        //finally, send the data to the GPU and bind the buffers to the compute shader
+        verticeBuffer.SetData(positions);
+
+        computeShader.SetBuffer(0, "arrowPositions", verticeBuffer);
+
+    }
+
+    void CalculateArrowPositionUnfocused()
+    {
         if (spacing <= 0)
             spacing = 1;
 
         int xPosCount = Mathf.CeilToInt(gridSize.x / spacing);
         int yPosCount = Mathf.CeilToInt(gridSize.y / spacing);
-        int zPosCount = Mathf.CeilToInt(gridSize.z / spacing); 
-       
-        while(xPosCount*yPosCount*xPosCount > 16000000) //limit to 25 000 000 arrows
+        int zPosCount = Mathf.CeilToInt(gridSize.z / spacing);
+
+        while (xPosCount * yPosCount * xPosCount > 16000000) //limit to 16 000 000 arrows
         {
             spacing *= 1.1f;
             xPosCount = Mathf.CeilToInt(gridSize.x / spacing);
@@ -82,9 +173,9 @@ public class ArrowRenderer : MonoBehaviour
         if (arrowCount <= 0)
             arrowCount = -arrowCount;
 
-        positions = new Vector4[arrowCount*2];
-        
-        Vector3 cornerPos = new Vector3(transform.position.x-gridSize.x / 2, transform.position.y - gridSize.y / 2, transform.position.z - gridSize.z / 2); //side of grid
+        positions = new Vector4[arrowCount * 2];
+
+        Vector3 cornerPos = new Vector3(transform.position.x - gridSize.x / 2, transform.position.y - gridSize.y / 2, transform.position.z - gridSize.z / 2); //side of grid
         int id = 0;
         for (int x = 0; x < xPosCount; x++)
         {
@@ -103,8 +194,8 @@ public class ArrowRenderer : MonoBehaviour
 
                 for (int z = 0; z < zPosCount; z++)
                 {
-                    if(zPosCount == 1)
-                        positions[id*2] = new Vector4(xPos, yPos, transform.position.z);
+                    if (zPosCount == 1)
+                        positions[id * 2] = new Vector4(xPos, yPos, transform.position.z);
                     else
                         positions[id * 2] = new Vector4(xPos, yPos, cornerPos.z + z * spacing);
                     id += 1;
@@ -113,20 +204,33 @@ public class ArrowRenderer : MonoBehaviour
         }
 
         //release old buffers
-        if(verticeBuffer != null)
+        if (verticeBuffer != null)
             verticeBuffer.Release();
 
         //we have to recreate the buffer to change its size
-        verticeBuffer = new ComputeBuffer(arrowCount*2, sizeof(float) * 4);
+        verticeBuffer = new ComputeBuffer(arrowCount * 2, sizeof(float) * 4);
 
         //finally, send the data to the GPU and bind the buffers to the compute shader
         verticeBuffer.SetData(positions);
 
         computeShader.SetBuffer(0, "arrowPositions", verticeBuffer);
-        
     }
 
-    IEnumerable UpdateCoRountine() 
+    Vector3 calculateFocusedPlanetGridSize()
+    {
+        if(targettedPlanet == -1)
+        {
+            return gridSize;
+        }
+        else
+        {
+             
+            return planetManager.GetPlanetSize(targettedPlanet)*8 * planetFocusGridSizeMult;
+        }
+    }   
+
+
+    IEnumerable UpdateCoRountine() //only update grid size every second to prevent updating too frequently when the user is typing a size
     {
         while (true)
         {
@@ -137,12 +241,14 @@ public class ArrowRenderer : MonoBehaviour
                 currentSpacing = spacing;
                 CalculateArrowPositions();
             }
+            
         }
     }
 
     void Update()
     {
-        
+        if (targettedPlanet != -1)
+            CalculateArrowPositionFocused(); //needs frequent updating to keep up with planets, not as performant as unfocused calculations
 
         //RenderDoc.BeginCaptureRenderDoc(EditorWindow.focusedWindow);
         // Run Compute Shader (arrowCount / 256 thread groups)
@@ -202,6 +308,13 @@ public class ArrowRenderer : MonoBehaviour
 
     public void FocusOnPlanet(int planetId)
     {
+        if(planetId >= planetCount)
+        {
+            Debug.LogError("Planet ID out of range");
+            targettedPlanet = -1;
+        }
+        else
+            targettedPlanet = planetId;
         computeShader.SetInt("planetToFocus", planetId);
     }
     
