@@ -136,10 +136,20 @@ PrefabInstance:
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25
       objectReference: {fileID: 0}
+    - target: {fileID: 1626117137509420963, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.50001526
+      objectReference: {fileID: 0}
     - target: {fileID: 2044737050424843882, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
         type: 3}
       propertyPath: m_fontSize
       value: 28.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2832224915314538095, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.50001526
       objectReference: {fileID: 0}
     - target: {fileID: 3408327786838792738, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
         type: 3}
@@ -150,6 +160,26 @@ PrefabInstance:
         type: 3}
       propertyPath: m_fontSize
       value: 28.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4897120967963716966, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: m_Options.m_Options.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4897120967963716966, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: m_Options.m_Options.Array.data[0].m_Text
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4897120967963716966, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: m_Options.m_Options.Array.data[1].m_Text
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5807531685222225718, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
+        type: 3}
+      propertyPath: TextureDD
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 5807531685222225718, guid: e1afbd5c547ffa246b1ad8a48f49e16a,
         type: 3}
@@ -1550,6 +1580,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4875042810095544697, guid: 7da2c4213f8373b46a14f5fbb586a59c,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5092159648847725073, guid: 7da2c4213f8373b46a14f5fbb586a59c,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -2503,6 +2538,7 @@ MonoBehaviour:
   - {fileID: 1845307493486961703, guid: 715b8ed155c8f9a4abb34502b27d179c, type: 3}
   - {fileID: 4893631125426307363, guid: 477a8c5a3597a7443a8e39f762352b97, type: 3}
   - {fileID: 3210443165507532614, guid: 76a104906093b5e46b397d037776391a, type: 3}
+  planetTagUIScript: {fileID: 1076843184}
 --- !u!4 &1916011947
 Transform:
   m_ObjectHideFlags: 0

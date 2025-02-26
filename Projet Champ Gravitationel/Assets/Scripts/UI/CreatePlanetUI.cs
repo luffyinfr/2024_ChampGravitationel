@@ -75,7 +75,7 @@ public class CreatePlanetUI : MonoBehaviour
         CreatePlanet();
     }
 
-    public void CopyPlanetValues(string _planetName, double _planetMass, double _planetPosX, double _planetPosZ, float _planetDirX, float _planetDirZ, float _planetSpeed, float _planetRadius, Vector3 _scenePos)
+    public void CopyPlanetValues(string _planetName, double _planetMass, double _planetPosX, double _planetPosZ, float _planetDirX, float _planetDirZ, float _planetSpeed, float _planetRadius)
     {
         // Name
         planetName = _planetName;
@@ -99,8 +99,6 @@ public class CreatePlanetUI : MonoBehaviour
         // Radius
         planetRadius = _planetRadius;
         radiusIF.text = planetRadius.ToString();
-        // Scene Position
-        planetScenePos = _scenePos;
     }
 
     public void OnNameChange(string _name)
@@ -166,7 +164,6 @@ public class CreatePlanetUI : MonoBehaviour
         pi.mass = planetMass;
         pi.speed = planetSpeed;
         pi.radius = planetRadius;
-        pi.scenePos = planetScenePos;
         return pi;
     }
     #endregion

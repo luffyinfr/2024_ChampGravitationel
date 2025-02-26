@@ -59,9 +59,9 @@ public class PlanetDataUI : MonoBehaviour
         // Mass
         float mass = PlanetManager.ToMA(planetScript.mass);
         massTMP.text = massTXT + mass.ToString() + " MA";
-        // Radius
-        float radius = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
-        radiusTMP.text = radiusTXT + radius.ToString() + " UA";
+        // Radius // TODO Take the scale of the prefabs
+        //float radius = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
+        //radiusTMP.text = radiusTXT + radius.ToString() + " UA";
         // Position
         positionTMP.text = positionTXT +        "  X: " + Math.Round(PlanetManager.ToUA(planetScript.posX), 2) + 
                                                 "\n  Y: " + Math.Round(PlanetManager.ToUA(planetScript.posY), 2) + 
@@ -110,7 +110,7 @@ public class PlanetDataUI : MonoBehaviour
             return;
         Vector3 dir = new Vector3((float)planetScript.velX, (float)planetScript.velY, (float)planetScript.velZ);
         Vector3 dirNormalized = dir.normalized;
-        createPlanetUIScript.CopyPlanetValues(planetScript._name, planetScript.mass, planetScript.posX, planetScript.posZ, dir.x, dir.z, dir.magnitude, planetScript.firstInfo.radius, crtPlanet.transform.position);
+        createPlanetUIScript.CopyPlanetValues(planetScript._name, planetScript.mass, planetScript.posX, planetScript.posZ, dirNormalized.x, dirNormalized.z, dir.magnitude, 0 /*TODO Radius*/);
     }
     #endregion
 }

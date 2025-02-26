@@ -6,8 +6,6 @@ using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
-    public PlanetFirstInfo firstInfo;
-
     public double posX = 0.0, posY = 0.0, posZ = 0.0;
     public double velX = 0.0, velY = 0.0, velZ = 0.0;
     public double accelX = 0.0, accelY = 0.0, accelZ = 0.0;
@@ -29,22 +27,6 @@ public class Planet : MonoBehaviour
 
     private void FixedUpdate()
     {
-    }
-
-    public void Init(PlanetFirstInfo infos)
-    {
-        firstInfo = infos;
-
-        _name = firstInfo.name;
-        mass = firstInfo.mass;
-
-        posX = firstInfo.posX;
-        posY = firstInfo.posY;
-        posZ = firstInfo.posZ;
-
-        velX = firstInfo.velX;
-        velY = firstInfo.velY;
-        velZ = firstInfo.velZ;
     }
 
     public void SetAccel(Vector3Do newAccel)
@@ -94,6 +76,6 @@ public class Planet : MonoBehaviour
         velX = _cpi.dirX * _cpi.speed;
         velY = 0f;
         velZ = _cpi.dirZ * _cpi.speed;
-        firstInfo.radius = (float)_cpi.radius;
+        // TODO RADIUS
     }
 }

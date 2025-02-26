@@ -13,7 +13,6 @@ public struct PlanetFirstInfo
 {
     public string name;
     public double posX, posY, posZ, velX, velY, velZ, mass;
-    public float radius;
 }
 
 public struct PlanetInfo
@@ -25,5 +24,4 @@ public struct CreatePlanetInfo
 {
     public string name;
     public double posX, posZ, dirX, dirZ, mass, speed, radius;
-    public Vector3 scenePos;
 }

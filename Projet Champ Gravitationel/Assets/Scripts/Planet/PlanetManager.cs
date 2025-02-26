@@ -164,7 +164,7 @@ public class PlanetManager : MonoBehaviour
 
     public static double ToM(float dist) // metre (distance)
     {
-        return dist * 1.495978707e11;
+        return dist * 1.495978707e8 * 3f;
     }
 
     public static float ToMA(double mass) // masse astronomique (masse)
@@ -187,18 +187,6 @@ public class PlanetManager : MonoBehaviour
         return vel * 1.0e3;
     }
 
-    public static float ToRA(float radius) // radius astronomique (radius)
-    {
-        double exponent = Mathf.Log10(10.0f) / Mathf.Log10(696342f / 6378.137f);
-
-        return 100.0f * Mathf.Pow(radius / 6378.137f, radiusExponent);
-    }
-
-    public static float ToRad(float radius) // radius (radius)
-    {
-        return Mathf.Pow(radius, (float)(1.0 / radiusExponent));
-    }
-
     public static UnityEngine.Vector3 ToVec3(float num)
     {
         UnityEngine.Vector3 result = new UnityEngine.Vector3(num, num, num);
@@ -218,11 +206,12 @@ public class PlanetManager : MonoBehaviour
 
     public void CreateNewPlanet(GameObject _planet, CreatePlanetInfo _planetInfo)
     {
-        GameObject newPlanet = Instantiate(_planet, _planetInfo.scenePos, Quaternion.identity);
+        GameObject newPlanet = Instantiate(_planet, new UnityEngine.Vector3(ToUA(_planetInfo.posX), 0f, ToUA(_planetInfo.posZ)), Quaternion.identity);
         planetObjects.Add(newPlanet);
         Planet newPlanetScript = newPlanet.GetComponent<Planet>();
         newPlanetScript.SetPlanetInfo(_planetInfo);
         planets.Add(newPlanetScript);
+        planets[^1].SetAccel(CalculateAcceleration(planetCount));
         planetTagUIScript.CreateNewTag(newPlanet);
         ++planetCount;
     }
