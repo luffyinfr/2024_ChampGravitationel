@@ -80,11 +80,7 @@ void CSMain(uint3 id : SV_DispatchThreadID)
         //if(planetToFocus>=planetCount)
             //planetToFocus = planetCount - 1;
         
-        if (GetDist(arrowPositions[id.x * 2], ToUA(planetPos[planetToFocus])) > 1000) //dont draw the arrow if its too far
-        {
-            arrowPositions[id.x * 2 + 1] = arrowPositions[id.x * 2];
-            return;
-        }
+        
         mass = planetMass[planetToFocus];
         distVecX = planetPos[planetToFocus].x * arbitraryMultiplier - currentPosX;
         distVecY = planetPos[planetToFocus].y * arbitraryMultiplier - currentPosY;

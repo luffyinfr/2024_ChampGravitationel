@@ -1,0 +1,69 @@
+#pragma kernel CSMain
+
+// Arrow Data Buffer
+RWStructuredBuffer<float4> arrowPositions;
+RWStructuredBuffer<float4> indexPositions; // pos x,y,z dans la liste
+
+
+float3 gridSize;
+float arrowLenght;
+
+float ToM(float dist)
+{
+    return dist * 1.495978707e8 * 3;
+}
+
+float ToUA(float dist)
+{
+    return dist / 1.495978707e8 * 3;
+}
+
+float4 ToUA(float4 dist)
+{
+    return float4(ToUA(dist.x), ToUA(dist.y), ToUA(dist.z), 0);
+
+}
+
+float GetDist(float4 a, float4 b)
+{
+    float4 dist = b - a;
+    return sqrt(dist.x * dist.x + dist.y * dist.y + dist.z * dist.z);
+}
+
+float dFz_dy()
+{
+    
+}
+
+float dFy_dz()
+{
+    
+}
+
+float dFx_dz()
+{
+    
+}
+
+float dFz_dx()
+{
+    
+}
+
+float dFy_dx()
+{
+    
+}
+
+float dFx_dy()
+{
+    
+}
+
+// Thread Dispatch Size
+[numthreads(256, 1, 1)] // 256 arrows per thread group
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    float4 point1 = arrowPositions[id.x*2] 
+}
+

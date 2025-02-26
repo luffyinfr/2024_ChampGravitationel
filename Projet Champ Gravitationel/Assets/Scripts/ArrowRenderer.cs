@@ -15,10 +15,13 @@ public class ArrowRenderer : MonoBehaviour
 
     private int planetCount;
 
-    private ComputeBuffer verticeBuffer, planetBuffer, planetMassBuffer;
+    private ComputeBuffer verticeBuffer, indexPositions, planetBuffer, planetMassBuffer;
     [HideInInspector] private Vector4[] positions;
 
     public int targettedPlanet = -1;
+    private int currentTargettedPlanet = -1;
+
+    bool isRunning = false;
 
     //workaround to make a variable with a custom get/set display in the inspector
     [SerializeField] private Vector3 gridSize = Vector3.one;
@@ -63,13 +66,15 @@ public class ArrowRenderer : MonoBehaviour
     {
         currentGridSize = gridSize;
         currentSpacing = spacing;
-        if(!planetManager)
+        currentTargettedPlanet = targettedPlanet;
+        if (!planetManager)
         {
             planetManager = FindObjectOfType<PlanetManager>();
         }
         // Initialize Arrow Data
         CalculateArrowPositions();
-        StartCoroutine("UpdateCoRountine");
+        IEnumerator coroutine = UpdateCoRountine();
+        StartCoroutine(coroutine);
     }
 
     //recalculates the position of each arrow if the grid has been resized or the density changed
@@ -96,7 +101,7 @@ public class ArrowRenderer : MonoBehaviour
         int yPosCount = Mathf.CeilToInt(planetFocusGridSize.y / actualSpacing)+1;
         int zPosCount = Mathf.CeilToInt(planetFocusGridSize.z / actualSpacing)+1;
 
-        while (xPosCount * yPosCount * xPosCount > 1000000) //limit to 1 000 000 arrows for focused
+        while (xPosCount * yPosCount * zPosCount > 1000000) //limit to 1 000 000 arrows for focused
         {
             actualSpacing *= 1.1f;
             xPosCount = Mathf.CeilToInt(planetFocusGridSize.x / actualSpacing);
@@ -161,7 +166,7 @@ public class ArrowRenderer : MonoBehaviour
         int yPosCount = Mathf.CeilToInt(gridSize.y / spacing);
         int zPosCount = Mathf.CeilToInt(gridSize.z / spacing);
 
-        while (xPosCount * yPosCount * xPosCount > 16000000) //limit to 16 000 000 arrows
+        while (xPosCount * yPosCount * zPosCount > 16000000) //limit to 16 000 000 arrows
         {
             spacing *= 1.1f;
             xPosCount = Mathf.CeilToInt(gridSize.x / spacing);
@@ -174,6 +179,7 @@ public class ArrowRenderer : MonoBehaviour
             arrowCount = -arrowCount;
 
         positions = new Vector4[arrowCount * 2];
+        Vector4[] indexPositionsVec = new Vector4[arrowCount];
 
         Vector3 cornerPos = new Vector3(transform.position.x - gridSize.x / 2, transform.position.y - gridSize.y / 2, transform.position.z - gridSize.z / 2); //side of grid
         int id = 0;
@@ -198,6 +204,7 @@ public class ArrowRenderer : MonoBehaviour
                         positions[id * 2] = new Vector4(xPos, yPos, transform.position.z);
                     else
                         positions[id * 2] = new Vector4(xPos, yPos, cornerPos.z + z * spacing);
+                    indexPositionsVec[id] = new Vector4(x, y, z, 0);
                     id += 1;
                 }
             }
@@ -206,12 +213,16 @@ public class ArrowRenderer : MonoBehaviour
         //release old buffers
         if (verticeBuffer != null)
             verticeBuffer.Release();
+        if (indexPositions != null)
+            indexPositions.Release();
 
         //we have to recreate the buffer to change its size
         verticeBuffer = new ComputeBuffer(arrowCount * 2, sizeof(float) * 4);
+        indexPositions = new ComputeBuffer(arrowCount, sizeof(float) * 4);
 
         //finally, send the data to the GPU and bind the buffers to the compute shader
         verticeBuffer.SetData(positions);
+        indexPositions.SetData(indexPositionsVec);
 
         computeShader.SetBuffer(0, "arrowPositions", verticeBuffer);
     }
@@ -230,22 +241,28 @@ public class ArrowRenderer : MonoBehaviour
     }   
 
 
-    IEnumerable UpdateCoRountine() //only update grid size every second to prevent updating too frequently when the user is typing a size
+    public IEnumerator UpdateCoRountine() //only update grid size every second to prevent updating too frequently when the user is typing a size
     {
         while (true)
         {
+            isRunning = true;
             yield return new WaitForSeconds(1f);
-            if (gridSize != currentGridSize || spacing != currentSpacing)
+            if ((gridSize != currentGridSize || spacing != currentSpacing) && targettedPlanet == -1)
             {
                 currentGridSize = gridSize;
                 currentSpacing = spacing;
                 CalculateArrowPositions();
             }
-            
+            if(currentTargettedPlanet != targettedPlanet)
+            {
+                currentTargettedPlanet = targettedPlanet;
+                if(targettedPlanet == -1)
+                    CalculateArrowPositions();
+            }
         }
     }
 
-    void Update()
+    public void Update()
     {
         if (targettedPlanet != -1)
             CalculateArrowPositionFocused(); //needs frequent updating to keep up with planets, not as performant as unfocused calculations

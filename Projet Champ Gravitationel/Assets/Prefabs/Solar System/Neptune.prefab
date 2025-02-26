@@ -80,7 +80,7 @@ Transform:
   m_GameObject: {fileID: 3210443165507532614}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.35386792, z: -0, w: 0.9352954}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 90984.71, y: 0, z: 521.0478}
   m_LocalScale: {x: 150, y: 150, z: 150}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -170,18 +170,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d73931e754d13d5419d798123fcedddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  posX: 4537039826000
+  firstInfo:
+    name: 
+    posX: 0
+    posY: 0
+    posZ: 0
+    velX: 0
+    velY: 0
+    velZ: 0
+    mass: 0
+    radius: 0
+  posX: 4537039642326.738
   posY: 0
-  posZ: 0
-  velX: 0
+  posZ: 25982546858.126476
+  velX: -0.0761485956159731
   velY: 0
-  velZ: 5386.1
-  accelX: 0
+  velZ: 5386.100284898191
+  accelX: -0.000000015784384510814195
   accelY: 0
-  accelZ: 0
-  oldAccelX: 0
+  accelZ: 0.00000000011811025933634575
+  oldAccelX: -0.000000015784386702511648
   oldAccelY: 0
-  oldAccelZ: 0
+  oldAccelZ: 0.00000000011802213743256398
   mass: 1.02413e+26
   _name: Neptune
 --- !u!114 &4007541998312723862
