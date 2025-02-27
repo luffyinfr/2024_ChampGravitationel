@@ -21,8 +21,6 @@ public class ArrowRenderer : MonoBehaviour
     public int targettedPlanet = -1;
     private int currentTargettedPlanet = -1;
 
-    bool isRunning = false;
-
     //workaround to make a variable with a custom get/set display in the inspector
     [SerializeField] private Vector3 gridSize = Vector3.one;
     public Vector3 GridSize
@@ -245,7 +243,6 @@ public class ArrowRenderer : MonoBehaviour
     {
         while (true)
         {
-            isRunning = true;
             yield return new WaitForSeconds(1f);
             if ((gridSize != currentGridSize || spacing != currentSpacing) && targettedPlanet == -1)
             {

@@ -30,32 +30,49 @@ float GetDist(float4 a, float4 b)
     return sqrt(dist.x * dist.x + dist.y * dist.y + dist.z * dist.z);
 }
 
-float dFz_dy()
+float dFz_dy(int id)
+{
+    if (indexPositions[id].y % gridSize.y == 0) //cas ..*
+    {
+        float4 point1 = arrowPositions[id.x * 2]; // the current point
+        int point2index = indexPositions[id.x].x * (indexPositions[id.x].y - 1) * indexPositions[id.x].z; // the previous point in the y axis
+        float4 point2 = arrowPositions[point2index*2];
+        
+        //the math
+        
+    }
+    else if (indexPositions[id].y % gridSize.y == 1) //cas *..
+    {
+        
+    }
+    else //cas .*.
+    {
+        
+    }
+}
+
+float dFy_dz(int id)
+{
+    
+
+}
+
+float dFx_dz(int id)
 {
     
 }
 
-float dFy_dz()
+float dFz_dx(int id)
 {
     
 }
 
-float dFx_dz()
+float dFy_dx(int id)
 {
     
 }
 
-float dFz_dx()
-{
-    
-}
-
-float dFy_dx()
-{
-    
-}
-
-float dFx_dy()
+float dFx_dy(int id)
 {
     
 }
@@ -64,6 +81,6 @@ float dFx_dy()
 [numthreads(256, 1, 1)] // 256 arrows per thread group
 void CSMain(uint3 id : SV_DispatchThreadID)
 {
-    float4 point1 = arrowPositions[id.x*2] 
+     
 }
 
