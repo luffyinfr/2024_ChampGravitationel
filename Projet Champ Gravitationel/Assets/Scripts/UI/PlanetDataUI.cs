@@ -110,7 +110,7 @@ public class PlanetDataUI : MonoBehaviour
             return;
         Vector3 dir = new Vector3((float)planetScript.velX, (float)planetScript.velY, (float)planetScript.velZ);
         Vector3 dirNormalized = dir.normalized;
-        createPlanetUIScript.CopyPlanetValues(planetScript._name, planetScript.mass, planetScript.posX, planetScript.posZ, dirNormalized.x, dirNormalized.z, dir.magnitude, 0 /*TODO Radius*/);
+        createPlanetUIScript.CopyPlanetValues(planetScript._name, planetScript.mass, planetScript.posX, planetScript.posZ, dirNormalized.x, dirNormalized.z, dir.magnitude, crtPlanet.transform.localScale.x);
     }
     #endregion
 }
