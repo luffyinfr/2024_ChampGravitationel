@@ -6,12 +6,10 @@ using UnityEditor.SceneManagement;
 public class PlaySceneUI : MonoBehaviour
 {
     #region SerializeField Variables
-    [SerializeField] private GameObject startStopSimBtn = null;
     [SerializeField] private Dropdown choiceScene = null;
     #endregion
 
     #region Variables
-    private bool bIsSimulationStart = true;
     #endregion
 
     #region UnityFunctions
@@ -28,37 +26,9 @@ public class PlaySceneUI : MonoBehaviour
                 choiceScene.SetValueWithoutNotify(i);
         }
     }
-
-    // Start is called before the first frame update
-    private void Start()
-    {
-
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-    }
     #endregion
 
     #region Functions
-    public void StartStopSimulation()
-    {
-        if (startStopSimBtn == null)
-            return;
-
-        if (bIsSimulationStart)
-        {
-            bIsSimulationStart = false;
-            Time.timeScale = 0;
-        }
-        else
-        {
-            bIsSimulationStart = true;
-            Time.timeScale = 1;
-        }
-    }
-
     public void ChangeSceneSimulation(int _index)
     {
         EditorSceneManager.LoadScene(_index, LoadSceneMode.Single);
