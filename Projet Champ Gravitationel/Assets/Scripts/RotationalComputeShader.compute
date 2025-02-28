@@ -1,0 +1,238 @@
+#pragma kernel CSMain
+
+// Arrow Data Buffer
+RWStructuredBuffer<float4> arrowPositions;
+RWStructuredBuffer<float4> directions;
+RWStructuredBuffer<float4> indexPositions; // pos x,y,z dans la liste
+
+float4 gridSize;
+float arrowLenght; //doesnt work yet, ignore
+
+int count = 0;
+
+float ToM(float dist)
+{
+    return dist * 1.495978707e8 * 3;
+}
+
+float4 ToM(float4 dist)
+{
+    return float4(ToM(dist.x), ToM(dist.y), ToM(dist.z), 0);
+}
+
+float ToUA(float dist)
+{
+    return dist / 1.495978707e8 * 3;
+}
+
+float4 ToUA(float4 dist)
+{
+    return float4(ToUA(dist.x), ToUA(dist.y), ToUA(dist.z), 0);
+
+}
+
+float GetDist(float4 a, float4 b)
+{
+    float4 dist = b - a;
+    return sqrt(dist.x * dist.x + dist.y * dist.y + dist.z * dist.z);
+}
+
+//returns the position of the point we are looking for in the list. only takes an offset because thats what we need in this context
+int GetIndex(int id, int diffX = 0, int diffY=0, int diffZ=0)
+{
+    //the math is
+    // z + y * zGridSize + x * zGridSize * yGridSize 
+    //since gridSize is in the value format like how we'd acess a list we need to do +1 to get the actual size
+    int index = (
+    (indexPositions[id.x].z + diffZ)
+    + ((indexPositions[id.x].y + diffY) * (gridSize.z))
+    + ((indexPositions[id.x].x + diffX) * (gridSize.z) * (gridSize.y))
+    );
+    return index;
+}
+
+float dFz_dy(int id)
+{
+    int point1index = id;
+    float4 point1;
+    int point2index;
+    float4 point2;
+    if (indexPositions[id].y == 0) //case ..*
+    {
+        point2index = GetIndex(id, 0, 1, 0); // the previous point 
+    }
+    else if (indexPositions[id].y == gridSize.y-1) //case *..
+    {
+        point2index = GetIndex(id, 0, -1, 0); // the next point
+    }
+    else //case .*.
+    {
+        point1index = GetIndex(id, 0, -1, 0); // the previous point
+        point2index = GetIndex(id, 0, 1, 0); // the next point   
+    }
+    
+    point1 = directions[point1index]; // the first point's direction
+    point2 = directions[point2index]; //the second points direction
+    
+    point1 = ToM(point1);
+    point2 = ToM(point2);
+    float yDist = max(ToM(GetDist(arrowPositions[point1index * 2], arrowPositions[point2index * 2])), 1e-6);
+    return (point1.z - point2.z) / yDist;
+}
+
+float dFy_dz(int id)
+{
+    int point1index = id;
+    float4 point1;
+    int point2index;
+    float4 point2;
+    if (indexPositions[id].z == 0) //case ..*
+    {
+        point2index = GetIndex(id, 0, 0, 1); // the previous point in the z axis
+        
+    }
+    else if (indexPositions[id].z == gridSize.z - 1) //case *..
+    {
+        point2index = GetIndex(id, 0, 0, -1); // the next point in the z axis
+    }
+    else //case .*.
+    {
+        point1index = GetIndex(id, 0, 0, -1);; // the previous point in the z axis
+        point2index = GetIndex(id, 0, 0, 1); // the next point in the z axis
+    }
+    point1 = directions[point1index]; // the first point's direction
+    point2 = directions[point2index]; //the second points direction
+    
+    point1 = ToM(point1);
+    point2 = ToM(point2);
+    float zDist = max(ToM(GetDist(arrowPositions[point1index.x * 2], arrowPositions[point2index * 2])), 1e-6);
+    return (point1.y - point2.y) / zDist;
+}
+
+float dFx_dz(int id)
+{
+    int point1index = id;
+    float4 point1;
+    int point2index;
+    float4 point2;
+    if (indexPositions[id].z  == 0) //case ..*
+    {
+        point2index = GetIndex(id, 0, 0, 1); // the previous point in the z axis
+    }
+    else if (indexPositions[id].z == gridSize.z - 1) //case *..
+    {
+        point2index = GetIndex(id, 0, 0, -1); // the next point in the z axis
+    }
+    else //case .*.
+    {
+        point1index = GetIndex(id, 0, 0, -1); // the previous point in the z axis
+        point2index = GetIndex(id, 0, 0, 1); // the next point in the z axis
+    }
+    point1 = directions[point1index]; // the first point's direction
+    point2 = directions[point2index]; //the second points direction
+    
+    point1 = ToM(point1);
+    point2 = ToM(point2);
+    float zDist = max(ToM(GetDist(arrowPositions[point1index * 2], arrowPositions[point2index * 2])), 1e-6);
+    return (point1.x - point2.x) / zDist;
+}
+
+float dFz_dx(int id)
+{
+    int point1index = id;
+    float4 point1;
+    int point2index;
+    float4 point2;
+    if (indexPositions[id].x  == 0) //case ..*
+    {
+        point2index = GetIndex(id, 1, 0, 0); // the previous point in the x axis
+        
+    }
+    else if (indexPositions[id].x == gridSize.x - 1) //case *..
+    {
+        point2index = GetIndex(id, -1, 0, 0); // the next point in the x axis
+    }
+    else //case .*.
+    {
+        point1index = GetIndex(id, -1, 0, 0); // the previous point in the x axis
+        point2index = GetIndex(id, 1, 0, 0); // the next point in the x axis
+    }
+    point1 = directions[point1index]; // the first point's direction
+    point2 = directions[point2index]; //the second points direction
+    
+    point1 = ToM(point1);
+    point2 = ToM(point2);
+    float xDist = max(ToM(GetDist(arrowPositions[point1index * 2], arrowPositions[point2index * 2])), 1e-6);
+    return (point1.z - point2.z) / xDist;
+}
+
+float dFy_dx(int id)
+{
+    int point1index = id;
+    float4 point1;
+    int point2index;
+    float4 point2;
+    if (indexPositions[id].x == 0) //case ..*
+    {
+        point2index = GetIndex(id, 1, 0, 0); // the previous point in the x axis
+        
+    }
+    else if (indexPositions[id].x == gridSize.x - 1) //case *..
+    {
+        point2index = GetIndex(id, -1, 0, 0); // the next point in the x axis
+    }
+    else //case .*.
+    {
+        point1index = GetIndex(id, -1, 0, 0); // the previous point in the x axis
+        point2index = GetIndex(id, 1, 0, 0); // the next point in the x axis
+    }
+    point1 = directions[point1index]; // the first point's direction
+    point2 = directions[point2index]; //the second points direction
+    
+    point1 = ToM(point1);
+    point2 = ToM(point2);
+    float xDist = max(ToM(GetDist(arrowPositions[point1index * 2], arrowPositions[point2index * 2])), 1e-6);
+    return (point1.y - point2.y) / xDist;
+}
+
+float dFx_dy(int id)
+{
+    int point1index = id;
+    float4 point1;
+    int point2index;
+    float4 point2;
+    if (indexPositions[id].y  == 0) //case ..*
+    {
+        point2index = GetIndex(id, 0, 1, 0); // the previous point in the y axis
+        
+    }
+    else if (indexPositions[id].y == gridSize.y - 1) //case *..
+    {
+        point2index = GetIndex(id, 0, -1, 0); // the next point in the y axis
+    }
+    else //case .*.
+    {
+        point1index = GetIndex(id, 0, -1, 0); // the previous point in the y axis
+        point2index = GetIndex(id, 0, 1, 0); // the next point in the y axis
+    }
+    point1 = directions[point1index]; // the first point's direction
+    point2 = directions[point2index]; //the second points direction
+    
+    point1 = ToM(point1);
+    point2 = ToM(point2);
+    float yDist = max(ToM(GetDist(arrowPositions[point1index * 2], arrowPositions[point2index * 2])), 1e-6);
+    return (point1.x - point2.x) / yDist;
+}
+
+// Thread Dispatch Size
+[numthreads(256, 1, 1)] // 256 arrows per thread group
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    
+    float xResult = dFz_dy(id.x) - dFy_dz(id.x);
+    float yResult = dFx_dz(id.x) - dFz_dx(id.x);
+    float zResult = dFy_dx(id.x) - dFx_dy(id.x);
+    float3 result = normalize(float3(ToUA(xResult), ToUA(yResult), ToUA(zResult))) * 20;
+    arrowPositions[id.x * 2 + 1] = arrowPositions[id.x * 2] + float4(result, 0);
+}
+

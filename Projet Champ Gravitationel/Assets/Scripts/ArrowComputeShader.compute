@@ -1,0 +1,99 @@
+#pragma kernel CSMain
+
+// Arrow Data Buffer
+RWStructuredBuffer<float4> arrowPositions;
+
+int planetCount;
+int planetToFocus;
+RWStructuredBuffer<float4> planetPos;
+RWStructuredBuffer<float> planetMass;
+float gravitationalConstant;
+
+float arrowLenght;
+
+float ToM(float dist)
+{
+    return dist * 1.495978707e8 * 3;
+}
+
+float ToUA(float dist)
+{
+    return dist / 1.495978707e8 * 3;
+}
+
+float4 ToUA(float4 dist)
+{
+    return float4(ToUA(dist.x), ToUA(dist.y), ToUA(dist.z), 0);
+
+}
+
+float GetDist(float4 a, float4 b)
+{
+    float4 dist = b - a;
+    return sqrt(dist.x * dist.x + dist.y * dist.y + dist.z * dist.z);
+}
+
+// Thread Dispatch Size
+[numthreads(256, 1, 1)] // 256 arrows per thread group
+void CSMain(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x*2 >= arrowPositions.Length) return;
+
+    float currentPosX = ToM(arrowPositions[id.x*2].x);
+    float currentPosY = ToM(arrowPositions[id.x * 2].y);
+    float currentPosZ = ToM(arrowPositions[id.x * 2].z);
+
+    float distVecX = 0;
+    float distVecY = 0;
+    float distVecZ = 0;
+    
+    float mass = 0;
+    float norm = 0;
+    float norm3 = 0;
+
+    float resultX = 0.0;
+    float resultY = 0.0;
+    float resultZ = 0.0;
+    
+    //dont ask me why but the planets positions are wrong unless i multiply it by this aribtrary number
+    float arbitraryMultiplier = 9.0;
+    
+    if(planetToFocus == -1)
+    {
+        for(int i = 1   ; i < planetCount; i++)
+        {
+            mass = planetMass[i];
+            distVecX = planetPos[i].x * arbitraryMultiplier - currentPosX;
+            distVecY = planetPos[i].y * arbitraryMultiplier - currentPosY;
+            distVecZ = planetPos[i].z * arbitraryMultiplier - currentPosZ;
+
+            norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+            norm3 = norm * sqrt(norm);
+
+            resultX += gravitationalConstant * mass * distVecX / norm3;
+            resultY += gravitationalConstant * mass * distVecY / norm3;
+            resultZ += gravitationalConstant * mass * distVecZ / norm3;
+        }
+    }
+    else
+    {
+        //if(planetToFocus>=planetCount)
+            //planetToFocus = planetCount - 1;
+        
+        
+        mass = planetMass[planetToFocus];
+        distVecX = planetPos[planetToFocus].x * arbitraryMultiplier - currentPosX;
+        distVecY = planetPos[planetToFocus].y * arbitraryMultiplier - currentPosY;
+        distVecZ = planetPos[planetToFocus].z * arbitraryMultiplier - currentPosZ;
+
+        norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+        norm3 = norm * sqrt(norm);
+
+        resultX += gravitationalConstant * mass * distVecX / norm3;
+        resultY += gravitationalConstant * mass * distVecY / norm3;
+        resultZ += gravitationalConstant * mass * distVecZ / norm3;
+    }
+    float3 result = normalize(float3(ToUA(resultX), ToUA(resultY), ToUA(resultZ))) * 35;
+    arrowPositions[id.x * 2 + 1] = float4(arrowPositions[id.x * 2].x, arrowPositions[id.x * 2].y, arrowPositions[id.x * 2].z, 0) + float4(result,0);
+}
+

@@ -19,27 +19,36 @@ public class PlanetManager : MonoBehaviour
     private int planetCount = 0;
     [SerializeField] private PlanetTagUIScript planetTagUIScript = null;
 
+    public ArrowRenderer arrowRenderer;
+
     private void Awake()
     {
         planets = new List<Planet>();
         radiusExponent = Mathf.Log10(100.0f) / Mathf.Log10(696342f / 6378.137f);
 
-        planetCount = planetObjects.Count;
+        planetCount = planetObjects.Count+1;
 
         //adding the sun separately
-        Planet sunScript = sun.GetComponent<Planet>();
-        planetObjects.Add(Instantiate(sun, new UnityEngine.Vector3(ToUA(sunScript.posX), ToUA(sunScript.posY), ToUA(sunScript.posZ)), UnityEngine.Quaternion.identity));
-        SceneDefinition.instance.SetSun(planetObjects[^1].transform);
+        Planet sunPlanet = sun.GetComponent<Planet>();
+        planets.Add(sunPlanet);
+        planetObjects.Insert(0, Instantiate(sun, new UnityEngine.Vector3(ToUA(sunPlanet.posX), ToUA(sunPlanet.posY), ToUA(sunPlanet.posZ)), UnityEngine.Quaternion.identity));
+        planets[0] = planetObjects[0].GetComponent<Planet>();
+        planets[0].id = 0;
+        SceneDefinition.instance.SetSun(planetObjects[0].transform);
 
-        for (int i = 0; i < planetCount; ++i)
+        for (int i = 1; i < planetCount; ++i)
         {
-            planets.Add(planetObjects[i].GetComponent<Planet>());
-            planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
+            Planet planet = planetObjects[i].GetComponent<Planet>();
+            planets.Add(planet);
+            planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planet.posX), ToUA(planet.posY), ToUA(planet.posZ)), UnityEngine.Quaternion.identity);
             planets[i] = planetObjects[i].GetComponent<Planet>();
+            planets[i].id = i;
         }
 
-        planets.Add(planetObjects[planetCount].GetComponent<Planet>());
-        ++planetCount;
+        arrowRenderer.SetPlanetCount(planetCount);  
+        arrowRenderer.SetupPlanetPosBuffer(GetPlanetPos());
+        arrowRenderer.SetupPlanetMass(GetPlanetMass());
+        arrowRenderer.SetGravitationalConstant((float)gravitationalConstant);
     }
 
     // Start is called before the first frame update
@@ -54,6 +63,7 @@ public class PlanetManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        arrowRenderer.SendPlanetPosition(GetPlanetPos()); //update planet positions
     }
 
     private void FixedUpdate()
@@ -238,6 +248,52 @@ public class PlanetManager : MonoBehaviour
     }
 
     #region Convert Functions
+    public UnityEngine.Vector4[] GetPlanetPos()
+    {
+        UnityEngine.Vector4[] result = new UnityEngine.Vector4[planetCount];
+        int a = 0;
+        PlanetInfo info;
+        foreach(Planet planet in planets)
+        {
+            info = planet.GetInfo();
+            result[a] = new UnityEngine.Vector4((float)info.posX, (float)info.posY, (float)info.posZ);
+            a++;
+        }
+        return result;
+    }
+
+    public UnityEngine.Vector3 GetPlanetSize(int id) 
+    {
+        if(id < planetCount)
+        {
+            return planetObjects[id].transform.localScale;
+        }
+        Debug.LogError("Planet id out of range");
+        return UnityEngine.Vector3.one;
+    }
+
+    //returns the global position of one planet
+    public UnityEngine.Vector3 GetPlanetPos(int id)
+    {
+        if (id < planetCount)
+        {
+            return planetObjects[id].transform.position;
+        }
+        Debug.LogError("Planet id out of range");
+        return UnityEngine.Vector3.zero;
+    }
+
+    public float[] GetPlanetMass()
+    {
+        float[] result = new float[planetCount];
+        int a = 0;
+        foreach (Planet planet in planets)
+        {
+            result[a] = (float)planet.mass;
+            a++;
+        }
+        return result;
+    }
     public static float ToUA(double dist) // unit� astronomique (distance)
     {
         return (float)(dist / 1.495978707e8 * 3f);
@@ -273,7 +329,6 @@ public class PlanetManager : MonoBehaviour
         UnityEngine.Vector3 result = new UnityEngine.Vector3(num, num, num);
         return result;
     }
-    #endregion
 
     public void OnCrtStepValueChange(float _value)
     {

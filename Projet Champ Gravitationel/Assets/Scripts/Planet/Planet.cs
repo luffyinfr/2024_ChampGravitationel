@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
+    public int id;
+
     public double posX = 0.0, posY = 0.0, posZ = 0.0;
     public double velX = 0.0, velY = 0.0, velZ = 0.0;
     public double accelX = 0.0, accelY = 0.0, accelZ = 0.0;
@@ -77,6 +79,10 @@ public class Planet : MonoBehaviour
         return info;
     }
 
+    public void SetID(int id)
+    {
+        this.id = id;
+    }
     public void SetPlanetInfo(CreatePlanetInfo _cpi)
     {
         _name = _cpi.name;

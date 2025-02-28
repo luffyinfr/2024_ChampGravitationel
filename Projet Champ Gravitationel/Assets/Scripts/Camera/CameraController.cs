@@ -63,6 +63,8 @@ public class CameraController : MonoBehaviour
     public GameObject planetDataCanvas = null;
     public PlanetTagUIScript planetTagUIScript = null;
 
+    public ArrowRenderer arrowRenderer;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -244,6 +246,9 @@ public class CameraController : MonoBehaviour
         targetTotalDistance = (targetObject.position - transform.position).magnitude;
         zooming = true;
 
+        int planetId = _planet.GetComponent<Planet>().id;
+        arrowRenderer.FocusOnPlanet(planetId);
+
         PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
         if (planetDataScript != null)
             planetDataScript.ShowPlanetData(_planet.gameObject);
@@ -335,6 +340,8 @@ public class CameraController : MonoBehaviour
             //disable position constraint
             positionConstraint.constraintActive = false;
             positionConstraint.RemoveSource(0);
+
+            arrowRenderer.CancelFocus();
 
             PlanetDataUI planetDataScript = planetDataCanvas.GetComponent<PlanetDataUI>();
             if (planetDataScript != null)
