@@ -60,7 +60,7 @@ void CSMain(uint3 id : SV_DispatchThreadID)
     
     if(planetToFocus == -1)
     {
-        for(int i = 1   ; i < 10; i++)
+        for(int i = 1   ; i < planetCount; i++)
         {
             mass = planetMass[i];
             distVecX = planetPos[i].x * arbitraryMultiplier - currentPosX;

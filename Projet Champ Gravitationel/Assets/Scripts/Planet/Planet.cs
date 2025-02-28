@@ -6,7 +6,7 @@ using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
-    public int id { get; private set; }
+    public int id;
 
     public double posX = 0.0, posY = 0.0, posZ = 0.0;
     public double velX = 0.0, velY = 0.0, velZ = 0.0;

@@ -33,6 +33,7 @@ public class PlanetManager : MonoBehaviour
         planets.Add(sunPlanet);
         planetObjects.Insert(0, Instantiate(sun, new UnityEngine.Vector3(ToUA(sunPlanet.posX), ToUA(sunPlanet.posY), ToUA(sunPlanet.posZ)), UnityEngine.Quaternion.identity));
         planets[0] = planetObjects[0].GetComponent<Planet>();
+        planets[0].id = 0;
         SceneDefinition.instance.SetSun(planetObjects[0].transform);
 
         for (int i = 1; i < planetCount; ++i)
@@ -41,6 +42,7 @@ public class PlanetManager : MonoBehaviour
             planets.Add(planet);
             planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planet.posX), ToUA(planet.posY), ToUA(planet.posZ)), UnityEngine.Quaternion.identity);
             planets[i] = planetObjects[i].GetComponent<Planet>();
+            planets[i].id = i;
         }
 
         arrowRenderer.SetPlanetCount(planetCount);  
