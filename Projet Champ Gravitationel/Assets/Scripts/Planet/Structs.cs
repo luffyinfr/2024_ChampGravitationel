@@ -6,13 +6,11 @@ using UnityEngine;
 public struct Vector3Do
 {
     public double x, y, z;
-}
 
-[System.Serializable]
-public struct PlanetFirstInfo
-{
-    public string name;
-    public double posX, posY, posZ, velX, velY, velZ, mass;
+    public Vector3Do(double _x, double _y, double _z)
+    {
+        x = _x; y = _y; z = _z;
+    }
 }
 
 public struct PlanetInfo

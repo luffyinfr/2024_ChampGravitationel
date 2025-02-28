@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -36,6 +38,9 @@ public class PlanetManager : MonoBehaviour
             planets.Add(planetObjects[i].GetComponent<Planet>());
             planetObjects[i] = Instantiate(planetObjects[i], new UnityEngine.Vector3(ToUA(planets[^1].posX), ToUA(planets[^1].posY), ToUA(planets[^1].posZ)), UnityEngine.Quaternion.identity);
             planets[i] = planetObjects[i].GetComponent<Planet>();
+
+            if (i != 0)
+                planets[i].reference = planetObjects[planets[i].refId].transform;
         }
 
         planets.Add(planetObjects[planetCount].GetComponent<Planet>());
@@ -51,6 +56,25 @@ public class PlanetManager : MonoBehaviour
         }
     }
 
+    //async void Test(UnityEngine.Vector3 pos)
+    //{
+    //    await Task.Run(() => FieldLine(pos));
+    //}
+
+
+    //void FieldLine(UnityEngine.Vector3 pos)
+    //{
+    //    List<UnityEngine.Vector3> posList = new List<UnityEngine.Vector3>(new UnityEngine.Vector3[1000]);
+    //    posList[0] = pos;
+
+    //    for (int i = 1; i < 1000; i++)
+    //    {
+    //        Vector3Do newPos = CalculateAcceleration(new Vector3Do(ToM(posList[i - 1].x), ToM(posList[i - 1].y), ToM(posList[i - 1].z)));
+    //        posList[i] = new UnityEngine.Vector3(ToUA(newPos.x), ToUA(newPos.y), ToUA(newPos.z));
+    //        Debug.DrawLine(posList[i - 1], posList[i], Color.red, 1f);
+    //    }
+    //}
+
     // Update is called once per frame
     void Update()
     {
@@ -58,6 +82,8 @@ public class PlanetManager : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //Test(new UnityEngine.Vector3(planetObjects[3].transform.position.x + planetObjects[3].transform.localScale.x, planetObjects[3].transform.position.y, planetObjects[3].transform.position.z));
+
         if (bIsInPause)
             return;
 
@@ -91,6 +117,10 @@ public class PlanetManager : MonoBehaviour
         for (id = 0; id < planetCount; ++id)
         {
             newPos = new UnityEngine.Vector3(ToUA(planets[id].posX), ToUA(planets[id].posY), ToUA(planets[id].posZ));
+
+            if (planets[id].reference)
+                newPos += UnityEngine.Vector3.Normalize(planets[id].transform.position - planets[id].reference.position) * planets[id].offset;
+
             planetObjects[id].transform.position = newPos;
         }
     }
@@ -157,6 +187,38 @@ public class PlanetManager : MonoBehaviour
                 resultY += gravitationalConstant * mass * distVecY / norm3;
                 resultZ += gravitationalConstant * mass * distVecZ / norm3;
             }
+        }
+
+        result.x = resultX; result.y = resultY; result.z = resultZ;
+        return result;
+    }
+
+    private Vector3Do CalculateAcceleration(Vector3Do pos, bool sun = false)
+    {
+        Vector3Do result = new Vector3Do();
+        PlanetInfo info;
+        double mass = 0.0;
+        double resultX = 0.0, resultY = 0.0, resultZ = 0.0;
+        double currentPosX = pos.x;
+        double currentPosY = pos.y;
+        double currentPosZ = pos.z;
+        double distVecX = 0.0, distVecY = 0.0, distVecZ = 0.0;
+        double norm = 0.0, norm3 = 0.0;
+
+        for (int i = sun ? 0: 1; i < planetCount; ++i)
+        {
+            info = planets[i].GetInfo();
+            mass = planets[i].mass;
+
+            distVecX = info.posX - currentPosX;
+            distVecY = info.posY - currentPosY;
+            distVecZ = info.posZ - currentPosZ;
+            norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+            norm3 = norm * Math.Sqrt(norm);
+
+            resultX += gravitationalConstant * mass * distVecX / norm3;
+            resultY += gravitationalConstant * mass * distVecY / norm3;
+            resultZ += gravitationalConstant * mass * distVecZ / norm3;
         }
 
         result.x = resultX; result.y = resultY; result.z = resultZ;

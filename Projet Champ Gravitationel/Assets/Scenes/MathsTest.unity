@@ -663,6 +663,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1110871471565079547, guid: d3dfac2ef1455f34a8474449a6265069,
         type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1110871471565079547, guid: d3dfac2ef1455f34a8474449a6265069,
+        type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -723,7 +728,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4938433342958410030, guid: d3dfac2ef1455f34a8474449a6265069,
         type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4938433342958410030, guid: d3dfac2ef1455f34a8474449a6265069,
+        type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4938433342958410030, guid: d3dfac2ef1455f34a8474449a6265069,
+        type: 3}
+      propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6714060103758028416, guid: d3dfac2ef1455f34a8474449a6265069,
@@ -2525,8 +2540,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 563a046ec2b5e444ca7dabdb97b07fe6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  minStep: 3600
-  maxStep: 180000
   sun: {fileID: 9167892710506896959, guid: c5fa17e7b2f31ad46bfb2747e1fa61a0, type: 3}
   planetObjects:
   - {fileID: 5355318063793348734, guid: 8932ef41a124c4c438adb8339b3ed423, type: 3}
