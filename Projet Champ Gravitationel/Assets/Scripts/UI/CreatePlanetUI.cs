@@ -77,24 +77,28 @@ public class CreatePlanetUI : MonoBehaviour
 
     public void CopyPlanetValues(string _planetName, double _planetMass, double _planetPosX, double _planetPosZ, float _planetDirX, float _planetDirZ, float _planetSpeed, float _planetRadius)
     {
+        if (!planetManager)
+            return;
+
         // Name
         planetName = _planetName;
         nameIF.text = planetName;
         // Mass
-        planetMass = _planetMass;
+        planetMass = PlanetManager.ToM((float)_planetMass);
         massIF.text = planetMass.ToString();
         // Position
-        planetPosX = _planetPosX;
+        planetPosX = PlanetManager.ToUA(_planetPosX);
         posXIF.text = planetPosX.ToString();
-        planetPosZ = _planetPosZ;
+        planetPosZ = PlanetManager.ToUA(_planetPosZ);
         posZIF.text = planetPosZ.ToString();
         // Direction
         planetDirX = _planetDirX;
-        dirXIF.text = planetDirX.ToString();
         planetDirZ = _planetDirZ;
-        dirZIF.text = planetDirZ.ToString();
+        Vector2 dir = new Vector2(planetDirX, planetDirZ);
+        dirXIF.text = dir.x.ToString();
+        dirZIF.text = dir.y.ToString();
         // Speed
-        planetSpeed = _planetSpeed;
+        planetSpeed = PlanetManager.ToVA(_planetSpeed);
         speedIF.text = planetSpeed.ToString();
         // Radius
         planetRadius = _planetRadius;
@@ -149,7 +153,6 @@ public class CreatePlanetUI : MonoBehaviour
     {
         if (!planetManager || planetPrefabs.Count == 0)
             return;
-
         planetManager.CreateNewPlanet(planetPrefabs[planetTexture], GetCreatePlanetInfo());
     }
 
@@ -157,12 +160,12 @@ public class CreatePlanetUI : MonoBehaviour
     {
         CreatePlanetInfo pi = new CreatePlanetInfo();
         pi.name = planetName;
-        pi.posX = planetPosX;
-        pi.posZ = planetPosZ;
+        pi.posX = PlanetManager.InvertUA((float)planetPosX);
+        pi.posZ = PlanetManager.InvertUA(planetPosZ);
         pi.dirX = planetDirX;
         pi.dirZ = planetDirZ;
-        pi.mass = planetMass;
-        pi.speed = planetSpeed;
+        pi.mass = PlanetManager.InvertM((float)planetMass);
+        pi.speed = PlanetManager.InvertVA(planetSpeed);
         pi.radius = planetRadius;
         return pi;
     }

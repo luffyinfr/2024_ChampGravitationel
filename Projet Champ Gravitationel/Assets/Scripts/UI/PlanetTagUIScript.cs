@@ -1,10 +1,8 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class PlanetTagUIScript : MonoBehaviour
 {
@@ -18,6 +16,7 @@ public class PlanetTagUIScript : MonoBehaviour
     #region Variables
     private List<GameObject> tagedPlanetList = new List<GameObject>();
     private List<GameObject> btnList = new List<GameObject>();
+    private bool bShowTags = true;
     #endregion
 
     #region Unity Functions
@@ -77,6 +76,8 @@ public class PlanetTagUIScript : MonoBehaviour
 
     public void ShowAllButtons()
     {
+        if (!bShowTags)
+            return;
         for (int i = 0; i < btnList.Count; ++i)
             btnList[i].SetActive(true);
     }
@@ -112,6 +113,13 @@ public class PlanetTagUIScript : MonoBehaviour
         if (btnScript)
             btnScript.Setup(cameraCtrl, _planet);
         btnList.Add(btn);
+    }
+
+    public void ShowPlanetTags(bool _value)
+    {
+        bShowTags = _value;
+        foreach (GameObject btn in btnList)
+            btn.SetActive(_value);
     }
     #endregion
 }

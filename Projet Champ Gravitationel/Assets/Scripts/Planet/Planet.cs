@@ -79,6 +79,6 @@ public class Planet : MonoBehaviour
         velX = _cpi.dirX * _cpi.speed;
         velY = 0f;
         velZ = _cpi.dirZ * _cpi.speed;
-        // TODO RADIUS
+        transform.localScale = new Vector3((float)_cpi.radius, (float)_cpi.radius, (float)_cpi.radius);
     }
 }
