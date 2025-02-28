@@ -14,7 +14,7 @@ public class PlanetManager : MonoBehaviour
     private bool bIsInPause = false;
 
     private List<Planet> planets;
-    public GameObject sun;
+    public GameObject sun = null;
     public List<GameObject> planetObjects;
     private double gravitationalConstant = 6.6743e-11;
     private int planetCount = 0;
@@ -23,17 +23,21 @@ public class PlanetManager : MonoBehaviour
     private void Awake()
     {
         planets = new List<Planet>();
-        planetCount = planetObjects.Count + 1;
+        planetCount = planetObjects.Count;
 
         //adding the sun separately
-        Planet sunPlanet = sun.GetComponent<Planet>();
-        planets.Add(sunPlanet);
-        planetObjects.Insert(0, Instantiate(sun, new UnityEngine.Vector3(ToUA1(sunPlanet.posX), ToUA1(sunPlanet.posY), ToUA1(sunPlanet.posZ)), UnityEngine.Quaternion.identity));
-        planets[0] = planetObjects[0].GetComponent<Planet>();
-        SceneDefinition.instance.SetSun(planetObjects[0].transform);
+        if (sun)
+        {
+            ++planetCount;
+            Planet sunPlanet = sun.GetComponent<Planet>();
+            planets.Add(sunPlanet);
+            planetObjects.Insert(0, Instantiate(sun, new UnityEngine.Vector3(ToUA1(sunPlanet.posX), ToUA1(sunPlanet.posY), ToUA1(sunPlanet.posZ)), UnityEngine.Quaternion.identity));
+            planets[0] = planetObjects[0].GetComponent<Planet>();
+            SceneDefinition.instance.SetSun(planetObjects[0].transform);
+        }
 
 
-        for (int i = 1; i < planetCount; ++i)
+        for (int i = sun ? 1: 0; i < planetCount; ++i)
         {
             Planet planet = planetObjects[i].GetComponent<Planet>();
             planets.Add(planet);
