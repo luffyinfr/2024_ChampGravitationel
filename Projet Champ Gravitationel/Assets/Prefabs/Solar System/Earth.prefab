@@ -166,6 +166,10 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 5.9724e+24
   _name: Terre
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!114 &6662037672425800252
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,14 +1,7 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.UI;
 using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
-using UnityEngine.Windows;
 
 public class CameraController : MonoBehaviour
 {
@@ -220,12 +213,14 @@ public class CameraController : MonoBehaviour
             Ray ray = cam.ScreenPointToRay(Mouse.current.position.ReadValue());
             if (!Physics.Raycast(ray, out RaycastHit hit))
             {
+                Debug.Log("Not Found");
                 Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
                 return;
             }
             Debug.DrawRay(ray.origin, ray.direction * 1000, Color.red, 1f);
             if (hit.collider.tag == "Selectable")
             {
+                Debug.Log("Found");
                 TargetPlanet(hit.collider.gameObject);
             }
         }
@@ -237,8 +232,8 @@ public class CameraController : MonoBehaviour
         {
             if (targetObject.name == _planet.name)
                 return;
+            QuitPlanetTargeting();
         }
-        QuitPlanetTargeting();
 
         Debug.Log("Selected " + _planet.name);
         targetObject = _planet.transform;
@@ -410,5 +405,11 @@ public class CameraController : MonoBehaviour
             Gizmos.DrawLine(new UnityEngine.Vector3(center.x - halfSize, y, center.z + z),
                             new UnityEngine.Vector3(center.x + halfSize, y, center.z + z));
         }
+    }
+
+
+    public void ShowFieldLines(bool _value)
+    {
+        targetObject.GetComponent<Planet>().drawFieldLine = _value;
     }
 }

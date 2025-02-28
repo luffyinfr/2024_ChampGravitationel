@@ -93,6 +93,48 @@ public class PlanetManager : MonoBehaviour
             newPos = new UnityEngine.Vector3(ToUA(planets[id].posX), ToUA(planets[id].posY), ToUA(planets[id].posZ));
             planetObjects[id].transform.position = newPos;
         }
+
+        for (id = 0; id < planetCount; ++id)
+        {
+            if (!planets[id].drawFieldLine)
+            {
+                planets[id].ShowLineRenderer(false);
+                return;
+            }
+            else
+            {
+                planets[id].ShowLineRenderer(true);
+                for (int line = 0; line < planets[id].nbLines; ++line)
+                {
+                    float theta = line * (2f * (float)Math.PI / (float)planets[id].nbLines);
+                    Vector3 offset = new Vector3(Mathf.Cos(theta) * planets[id].transform.localScale.z, 0, Mathf.Sin(theta) * planets[id].transform.localScale.z);
+                    FieldLine(planets[id], 2, line, new Vector3(planetObjects[id].transform.position.x + offset.x, planetObjects[id].transform.position.y + offset.y, planetObjects[id].transform.position.z + offset.z));
+                }
+            }
+        }
+    }
+
+    void FieldLine(Planet _planetScript, int _planetIndex, int _planetLineIndex, Vector3 _startPos)
+    {
+        if (!_planetScript)
+            return;
+
+        Vector3[] posList = new Vector3[_planetScript.nbLines];
+        posList[0] = _startPos;
+
+        double segmentSize = 50.0;
+        Vector3Do dir;
+        Vector3Do dirNorm;
+        Vector3Do crtPos = new Vector3Do(_startPos.x, _startPos.y, _startPos.z);
+        for (int i = 1; i < _planetScript.nbLines; i++)
+        {
+            dirNorm = CalculateAcceleration(new Vector3Do(ToM(posList[i - 1].x), ToM(posList[i - 1].y), ToM(posList[i - 1].z)), _planetIndex).Normalize();
+            dir = new Vector3Do(-dirNorm.x * segmentSize, -dirNorm.y * segmentSize, -dirNorm.z * segmentSize);
+            crtPos = crtPos.Add(dir);
+            posList[i] = new UnityEngine.Vector3((float)crtPos.x, (float)crtPos.y, (float)crtPos.z);
+        }
+        _planetScript.linesRenderer[_planetLineIndex].positionCount = _planetScript.nbLines;
+        _planetScript.linesRenderer[_planetLineIndex].SetPositions(posList);
     }
 
     private PlanetInfo GetNextPos(int planetIndex, double _step, PlanetInfo info)
@@ -157,6 +199,38 @@ public class PlanetManager : MonoBehaviour
                 resultY += gravitationalConstant * mass * distVecY / norm3;
                 resultZ += gravitationalConstant * mass * distVecZ / norm3;
             }
+        }
+
+        result.x = resultX; result.y = resultY; result.z = resultZ;
+        return result;
+    }
+
+    private Vector3Do CalculateAcceleration(Vector3Do pos, int currentPlanet, bool sun = false)
+    {
+        Vector3Do result = new Vector3Do();
+        PlanetInfo info;
+        double mass = 0.0;
+        double resultX = 0.0, resultY = 0.0, resultZ = 0.0;
+        double currentPosX = pos.x;
+        double currentPosY = pos.y;
+        double currentPosZ = pos.z;
+        double distVecX = 0.0, distVecY = 0.0, distVecZ = 0.0;
+        double norm = 0.0, norm3 = 0.0;
+
+        for (int i = 0; i < planetCount - 1; ++i) // TODO Changer pour avoir le soleil, retirer le -1
+        {
+            info = planets[i].GetInfo();
+            mass = planets[i].mass;
+
+            distVecX = info.posX - currentPosX;
+            distVecY = info.posY - currentPosY;
+            distVecZ = info.posZ - currentPosZ;
+            norm = distVecX * distVecX + distVecY * distVecY + distVecZ * distVecZ;
+            norm3 = norm * Math.Sqrt(norm);
+
+            resultX += gravitationalConstant * mass * distVecX / norm3;
+            resultY += gravitationalConstant * mass * distVecY / norm3;
+            resultZ += gravitationalConstant * mass * distVecZ / norm3;
         }
 
         result.x = resultX; result.y = resultY; result.z = resultZ;

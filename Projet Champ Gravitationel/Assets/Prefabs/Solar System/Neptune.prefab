@@ -170,16 +170,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d73931e754d13d5419d798123fcedddd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  firstInfo:
-    name: 
-    posX: 0
-    posY: 0
-    posZ: 0
-    velX: 0
-    velY: 0
-    velZ: 0
-    mass: 0
-    radius: 0
   posX: 4537039642326.738
   posY: 0
   posZ: 25982546858.126476
@@ -194,6 +184,10 @@ MonoBehaviour:
   oldAccelZ: 0.00000000011802213743256398
   mass: 1.02413e+26
   _name: Neptune
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!114 &4007541998312723862
 MonoBehaviour:
   m_ObjectHideFlags: 0

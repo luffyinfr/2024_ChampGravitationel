@@ -230,6 +230,10 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 1.9885e+30
   _name: Soleil
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!135 &8552987279961142236
 SphereCollider:
   m_ObjectHideFlags: 0

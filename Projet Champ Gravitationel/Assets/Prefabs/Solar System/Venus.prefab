@@ -132,3 +132,7 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 4.8675e+24
   _name: "V\xE9nus"
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []

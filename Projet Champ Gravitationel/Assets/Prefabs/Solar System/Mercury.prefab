@@ -133,6 +133,10 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 3.301e+23
   _name: Mercure
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!96 &6220628181651354371
 TrailRenderer:
   serializedVersion: 3

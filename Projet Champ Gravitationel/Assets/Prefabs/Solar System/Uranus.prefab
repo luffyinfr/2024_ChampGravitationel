@@ -184,6 +184,10 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 8.6813e+25
   _name: Uranus
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!114 &7612567462519280784
 MonoBehaviour:
   m_ObjectHideFlags: 0

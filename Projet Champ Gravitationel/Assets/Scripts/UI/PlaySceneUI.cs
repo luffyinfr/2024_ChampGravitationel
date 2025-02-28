@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using UnityEditor.SceneManagement;
 
 public class PlaySceneUI : MonoBehaviour
 {
@@ -31,7 +30,7 @@ public class PlaySceneUI : MonoBehaviour
     #region Functions
     public void ChangeSceneSimulation(int _index)
     {
-        EditorSceneManager.LoadScene(_index, LoadSceneMode.Single);
+        SceneManager.LoadScene(_index, LoadSceneMode.Single);
     }
     #endregion
 }

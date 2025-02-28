@@ -146,3 +146,7 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 7.3477e+22
   _name: Lune
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []

@@ -174,7 +174,7 @@
                 {
                     "name": "",
                     "id": "db1e87c7-a7d2-4378-b3c3-86b35089c263",
-                    "path": "<Mouse>/leftButton",
+                    "path": "<Mouse>/middleButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

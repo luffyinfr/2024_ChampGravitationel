@@ -134,6 +134,10 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 1.89819e+27
   _name: Jupiter
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!114 &6869770171033727547
 MonoBehaviour:
   m_ObjectHideFlags: 0

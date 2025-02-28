@@ -134,6 +134,10 @@ MonoBehaviour:
   oldAccelZ: 0
   mass: 6.44171e+23
   _name: Mars
+  nbLines: 25
+  drawFieldLine: 1
+  linesObjects: []
+  linesRenderer: []
 --- !u!114 &44880066869046004
 MonoBehaviour:
   m_ObjectHideFlags: 0

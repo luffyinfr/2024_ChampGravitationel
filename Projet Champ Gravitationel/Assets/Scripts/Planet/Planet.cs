@@ -1,7 +1,5 @@
-using System.Collections;
 using System.Collections.Generic;
-using System.Xml.Serialization;
-using UnityEditor.PackageManager;
+using UnityEditor.Search;
 using UnityEngine;
 
 public class Planet : MonoBehaviour
@@ -13,10 +11,23 @@ public class Planet : MonoBehaviour
     public double mass = 0.0;
     public string _name = "None";
 
+    public int nbLines = 50;
+    public bool drawFieldLine = true;
+    public List<GameObject> linesObjects = new List<GameObject>();
+    public List<LineRenderer> linesRenderer = new List<LineRenderer>();
+
     // Start is called before the first frame update
     void Start()
     {
-
+        for (int i = 0; i < nbLines; ++i)
+        {
+            linesObjects.Add(new GameObject("Line: " + i.ToString()));
+            linesObjects[i].transform.parent = transform;
+            linesRenderer.Add(linesObjects[i].AddComponent<LineRenderer>());
+            linesRenderer[i].material = new Material(Shader.Find("Sprites/Default"));
+            linesRenderer[i].startColor = Color.green;
+            linesRenderer[i].endColor = Color.blue;
+        }
     }
 
     // Update is called once per frame
@@ -77,5 +88,11 @@ public class Planet : MonoBehaviour
         velY = 0f;
         velZ = _cpi.dirZ * _cpi.speed;
         transform.localScale = new Vector3((float)_cpi.radius, (float)_cpi.radius, (float)_cpi.radius);
+    }
+
+    public void ShowLineRenderer(bool _value)
+    {
+        for (int i = 0; i < nbLines; ++i)
+            linesRenderer[i].enabled = _value;
     }
 }
