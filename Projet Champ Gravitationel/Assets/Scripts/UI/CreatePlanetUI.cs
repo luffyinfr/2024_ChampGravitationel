@@ -84,7 +84,7 @@ public class CreatePlanetUI : MonoBehaviour
         planetName = _planetName;
         nameIF.text = planetName;
         // Mass
-        planetMass = PlanetManager.ToM((float)_planetMass);
+        planetMass = PlanetManager.ToMA(_planetMass);
         massIF.text = planetMass.ToString();
         // Position
         planetPosX = PlanetManager.ToUA(_planetPosX);
@@ -160,12 +160,12 @@ public class CreatePlanetUI : MonoBehaviour
     {
         CreatePlanetInfo pi = new CreatePlanetInfo();
         pi.name = planetName;
-        pi.posX = PlanetManager.InvertUA((float)planetPosX);
-        pi.posZ = PlanetManager.InvertUA(planetPosZ);
+        pi.posX = PlanetManager.ToM((float)planetPosX);
+        pi.posZ = PlanetManager.ToM((float)planetPosZ);
         pi.dirX = planetDirX;
         pi.dirZ = planetDirZ;
-        pi.mass = PlanetManager.InvertM((float)planetMass);
-        pi.speed = PlanetManager.InvertVA(planetSpeed);
+        pi.mass = PlanetManager.ToKg((float)planetMass);
+        pi.speed = PlanetManager.ToKms(planetSpeed);
         pi.radius = planetRadius;
         return pi;
     }

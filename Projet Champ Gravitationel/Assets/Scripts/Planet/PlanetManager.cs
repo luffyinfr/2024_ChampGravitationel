@@ -169,18 +169,9 @@ public class PlanetManager : MonoBehaviour
         return (float)(dist / 1.495978707e8 * 3f);
     }
 
-    public static float InvertUA(double dist) // unit� astronomique (distance)
-    {
-        return (float)(dist * 1.495978707e8 / 3f);
-    }
-
     public static double ToM(float dist) // metre (distance)
     {
-        return dist * 1.495978707e8 * 3f;
-    }
-    public static double InvertM(float dist) // metre (distance)
-    {
-        return dist / 1.495978707e8 / 3f;
+        return dist * 1.495978707e8 / 3f;
     }
 
     public static float ToMA(double mass) // masse astronomique (masse)
@@ -188,19 +179,9 @@ public class PlanetManager : MonoBehaviour
         return (float)(mass / 5.972e24);
     }
 
-    public static float InvertMA(double mass) // masse astronomique (masse)
-    {
-        return (float)(mass * 5.972e24);
-    }
-
     public static double ToKg(float mass) // kilo gramme (masse)
     {
         return mass * 5.972e24;
-    }
-
-    public static double InvertKg(float mass) // kilo gramme (masse)
-    {
-        return mass / 5.972e24;
     }
 
     public static float ToVA(double vel) // vitesse astronomique (vitesse)
@@ -208,19 +189,9 @@ public class PlanetManager : MonoBehaviour
         return (float)(vel / 1.0e3);
     }
 
-    public static float InvertVA(double vel) // vitesse astronomique (vitesse)
-    {
-        return (float)(vel * 1.0e3);
-    }
-
     public static double ToKms(float vel) // kilom�tre par seconde (vitesse)
     {
         return vel * 1.0e3;
-    }
-
-    public static double InvertKms(float vel) // kilom�tre par seconde (vitesse)
-    {
-        return vel / 1.0e3;
     }
 
     public static UnityEngine.Vector3 ToVec3(float num)
