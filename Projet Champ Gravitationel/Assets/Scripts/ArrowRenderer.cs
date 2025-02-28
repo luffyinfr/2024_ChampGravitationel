@@ -303,7 +303,7 @@ public class ArrowRenderer : MonoBehaviour
         }
         else
         {
-            Vector3 result = planetManager.GetPlanetSize(targettedPlanet) * planetFocusGridSizeMult;
+            Vector3 result = planetManager.GetPlanetSize(targettedPlanet) * planetFocusGridSizeMult * 1.25f;
             planetFocusSpacing = GetFocusSpacing();
             return result;
         }
@@ -345,9 +345,9 @@ public class ArrowRenderer : MonoBehaviour
         CalculateArrowPositions();
     }
 
-    public void SetFocusSpacing(float mult)
+    public void SetFocusSpacing(string spacing)
     {
-        planetFocusSpacing = GetFocusSpacing()*(mult*0.01f);
+        planetFocusSpacing = float.Parse(spacing);
         CalculateArrowPositions();
     }
 
@@ -386,6 +386,18 @@ public class ArrowRenderer : MonoBehaviour
     public void SendPlanetMass(float[] planetMass)
     {
         planetMassBuffer.SetData(planetMass);
+    }
+
+    public void SetField2D(int set)
+    {
+        if (set == 0)
+        {
+            planetFocusGridSize.y = 1;
+        }
+        else
+        {
+            planetFocusGridSize.y = planetFocusGridSize.x;
+        }
     }
 
     public void SetPlanetCount(int count)

@@ -247,7 +247,6 @@ public class PlanetManager : MonoBehaviour
         return result;
     }
 
-    #region Convert Functions
     public UnityEngine.Vector4[] GetPlanetPos()
     {
         UnityEngine.Vector4[] result = new UnityEngine.Vector4[planetCount];
