@@ -63,9 +63,9 @@ public class PlanetDataUI : MonoBehaviour
         //float radius = (float)Math.Round(2f * PlanetManager.ToRA(planetScript.firstInfo.radius), 4);
         //radiusTMP.text = radiusTXT + radius.ToString() + " UA";
         // Position
-        positionTMP.text = positionTXT +        "  X: " + Math.Round(PlanetManager.ToUA(planetScript.posX), 2) + 
-                                                "\n  Y: " + Math.Round(PlanetManager.ToUA(planetScript.posY), 2) + 
-                                                "\n  Z: " + Math.Round(PlanetManager.ToUA(planetScript.posZ), 2);
+        positionTMP.text = positionTXT +        "  X: " + Math.Round(PlanetManager.ToUA1(planetScript.posX), 2) + 
+                                                "\n  Y: " + Math.Round(PlanetManager.ToUA1(planetScript.posY), 2) + 
+                                                "\n  Z: " + Math.Round(PlanetManager.ToUA1(planetScript.posZ), 2);
         // Direction
         Vector3 dir = new Vector3((float)planetScript.velX, (float)planetScript.velY, (float)planetScript.velZ);
         Vector3 dirNormalized = dir.normalized;

@@ -84,12 +84,12 @@ public class CreatePlanetUI : MonoBehaviour
         planetName = _planetName;
         nameIF.text = planetName;
         // Mass
-        planetMass = PlanetManager.ToM((float)_planetMass);
+        planetMass = PlanetManager.ToMA((float)_planetMass);
         massIF.text = planetMass.ToString();
         // Position
-        planetPosX = PlanetManager.ToUA(_planetPosX);
+        planetPosX = PlanetManager.ToUA1(_planetPosX);
         posXIF.text = planetPosX.ToString();
-        planetPosZ = PlanetManager.ToUA(_planetPosZ);
+        planetPosZ = PlanetManager.ToUA1(_planetPosZ);
         posZIF.text = planetPosZ.ToString();
         // Direction
         planetDirX = _planetDirX;

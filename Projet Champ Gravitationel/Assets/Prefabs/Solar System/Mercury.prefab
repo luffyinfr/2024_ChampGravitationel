@@ -122,7 +122,7 @@ MonoBehaviour:
   posX: 69817445000
   posY: 0
   posZ: 0
-  offset: 30
+  offset: 150
   reference: {fileID: 0}
   refId: 0
   velX: 0

@@ -6,10 +6,9 @@ using UnityEngine;
 
 public class Planet : MonoBehaviour
 {
-    public double posX = 0.0, posY = 0.0, posZ = 0.0;
-    public float offset = 0f;
+    public int convertFunc = 0;
     public Transform reference = null;
-    public int refId = 0;
+    public double posX = 0.0, posY = 0.0, posZ = 0.0;
     public double velX = 0.0, velY = 0.0, velZ = 0.0;
     public double accelX = 0.0, accelY = 0.0, accelZ = 0.0;
     public double oldAccelX = 0.0, oldAccelY = 0.0, oldAccelZ = 0.0;
